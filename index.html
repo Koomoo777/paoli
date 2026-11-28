@@ -453,7 +453,7 @@ body:has(#wk.on) .bear,body:has(#sheet.on) .bear{animation-play-state:paused}
 .hero .stepper input.big{width:76px}
 .hero .stepper .u{font:600 14px var(--round);color:var(--mute);align-self:flex-end;margin:0 4px 9px -4px;white-space:nowrap}
 .hero .undo{position:absolute;top:8px;right:8px;min-height:28px;padding:0 10px;border-radius:99px;background:var(--h-cream2);border:2px solid var(--h-line);font:600 12px var(--round);color:var(--h-ink)}
-/* ===== 第 26–27 版：双板滑雪练习，版式同「动作与要点」，示意图和力量动作同一套画法 ===== */
+/* ===== 第 28 版：双板滑雪项目的示意图，和力量动作同一套画法 ===== */
 .pz .trk{fill:none;stroke:var(--hot);stroke-width:2.2;stroke-dasharray:4.5 4;stroke-linecap:round;stroke-linejoin:round}
 .pz .ln{fill:none;stroke:var(--hot);stroke-width:1.8;stroke-linecap:round}
 .pz .arw{fill:none;stroke:var(--hot);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -614,6 +614,9 @@ const SEED_EX=[{"id":"wallsit","name":"靠墙静蹲","type":"time","unit":"秒",
  {"id":"legraise","name":"平躺抬腿","type":"reps","unit":"次","target":12,"tip":"后腰始终压住地面，压不住就不要再往下放","cues":["仰卧，双腿伸直并拢，双手放在身体两侧；腰容易离地的话，把手垫在屁股下面","收紧肚子，把后腰压向地面，压到手伸不进去","呼气，把双腿抬到和地面垂直","吸气，用 2 到 3 秒慢慢放下，脚跟离地几厘米停住，不落地"],"feel":"下腹部。如果是腰酸，说明腰离地了。","bad":["放下时腰拱起来 → 只放到腰还压得住的高度，或者膝盖微屈","甩腿借力 → 放慢速度","脚落地休息 → 脚跟始终悬空"],"dg":"legraise"},
  {"id":"pullup","name":"引体向上","type":"reps","unit":"次","target":3,"tip":"把手肘拉向裤子的后口袋","cues":["双手正握单杠，比肩略宽，手臂完全伸直悬挂","先不要弯手臂：把肩膀往下沉、远离耳朵，身体会上升一小截","接着把手肘往下、往身体两侧拉，像要把单杠往下掰弯，直到下巴过杠","用 2 到 3 秒慢慢放下，回到手臂完全伸直"],"feel":"后背两侧，也就是腋下靠后的位置，以及手臂。","bad":["耸着肩、只用手臂拉 → 先沉肩，再拉","蹬腿、身体摆荡 → 收紧肚子，夹紧屁股，双腿并拢","只做半程 → 每次都放到手臂伸直","一个都拉不上去 → 先跳上去，再用 5 秒慢慢放下来"],"dg":"pullup"}];
 const SEED_TPL=[{id:'run-strength',name:'跑步力量',items:[['wallsit',5],['calf',5],['squat',5],['lunge',3],['bulgarian',3],['crab',3],['pushup',5],['plank',5],['crunch',5],['legraise',3],['pullup',3]].map(([exId,sets])=>({exId,sets}))}];
+/* 第 6 版数据：双板滑雪项目，写法和力量动作一样，不同步到 Strava */
+const SKI_EX=[{"id": "ski13", "name": "静态8字收平行练习", "type": "reps", "unit": "次/侧", "target": 10, "tip": "先放平，再转腿收回", "cues": ["平地站好，摆一个小八字：板头靠近，板尾分开", "重心压到一只板上，另一只板放平", "转动大腿，把放平的板收回来，和承重的板平行", "换另一边，左右轮流做"], "feel": "板在脚底下轻松转过来，上身一直朝前不动。", "bad": ["板立着刃转，卡住转不动 → 先放平再转", "扭上身带板 → 只转腿，上身朝前", "收板时重心跟过去 → 重心留在承重的板上"], "sk": "13"}, {"id": "ski14", "name": "横滑降", "type": "reps", "unit": "趟", "target": 2, "tip": "放膝盖就滑，推膝盖就停", "cues": ["双板横在坡上，和下山方向垂直，用山上的刃卡住停稳", "膝盖和脚踝一起往山下放，板变平，人横着往下滑", "膝盖往山上推，重新立刃，停住", "滑一段、停一下，反复练"], "feel": "速度完全由膝盖控制，想滑就滑，想停就停。", "bad": ["身体往山上靠，板从脚下滑走 → 上身稍微朝山下，重心偏山下脚", "板头先往下掉 → 重心往后收一点", "板尾先往下掉 → 重心往前移一点"], "sk": "14"}, {"id": "ski15", "name": "横滑降落叶飘", "type": "reps", "unit": "趟", "target": 2, "tip": "压前脚掌往前飘，压脚跟往后飘", "cues": ["先做横滑降", "压前脚掌，板头先往下，人斜着往前下方滑", "压脚跟，板尾先往下，人斜着往后下方滑", "前后交替，像落叶左右飘"], "feel": "只靠脚底前后压力换方向，板一直横着。", "bad": ["弯腰或往下坐来换方向 → 上身不动，只换脚底压力", "板转过了下山方向 → 动作小一点，一直用同一侧的刃"], "sk": "15"}, {"id": "ski16", "name": "斜滑降", "type": "reps", "unit": "趟", "target": 2, "tip": "雪上只留两条干净的线", "cues": ["双板平行，斜着横穿雪道", "两板都立在山上一侧的刃上", "山上那只板和山上的髋、肩稍微在前", "重心多放在山下板上，两个方向都练"], "feel": "板稳稳切着雪走，不往下侧滑。", "bad": ["留下一片擦痕，板往下滑 → 膝盖往山上靠，多立一点刃", "身体往山上倒 → 上身往山下侧稍微倾"], "sk": "16"}, {"id": "ski17", "name": "犁式八字入弯平行出弯", "type": "reps", "unit": "趟", "target": 2, "tip": "过了滚落线再收内侧板", "cues": ["斜滑降中，把山上那只板的板尾推开成八字", "重心移到这只板（外侧板）上，板头转向山下", "过了滚落线，把内侧板放平收回来，两板平行", "平行滑完这个弯，接斜滑降"], "feel": "下半个弯两板平行一起走，外侧板一直踩得很实。", "bad": ["一直八字不收 → 过了滚落线就收内侧板", "收板时重心跑到内侧板 → 重心留在外侧板", "收得太早站不稳 → 先晚一点收，熟了再提前"], "sk": "17"}, {"id": "ski18", "name": "一千只脚", "type": "reps", "unit": "趟", "target": 2, "tip": "步子小、频率快", "cues": ["缓坡上开始转弯", "把内侧板抬起一点，板头朝转弯方向迈一小步", "外侧板跟上，再迈、再跟", "一个弯里走很多步，用脚把弯「走」出来"], "feel": "每一步都能单脚站稳，左右换重心很快。", "bad": ["步子太大站不稳 → 迈小步", "往后坐 → 重心放在脚掌中间，上身朝前下方", "上身跟着乱晃 → 上身安静，只动脚"], "sk": "18"}, {"id": "ski19", "name": "海浪弯", "type": "reps", "unit": "趟", "target": 2, "tip": "放刃往下飘，立刃转回来", "cues": ["斜滑降开始", "放刃，让板头往山下飘一小段", "立刃，把板转回山上方向", "再放、再立，一路下来像一串波浪，两个方向都练"], "feel": "板在放刃和立刃之间来回切换，始终不过滚落线。", "bad": ["转过了滚落线 → 往下飘一点就转回来", "放刃时身体往山上倒 → 上身稍微朝山下"], "sk": "19"}, {"id": "ski20", "name": "J弯（平行刹车，冰球刹）", "type": "reps", "unit": "趟", "target": 2, "tip": "只转腿，不转上身", "cues": ["J 弯：斜滑降或缓坡直滑降中，两板平行一起往山上转，转到停住", "冰球刹：直滑降中先稍微站高，让板变轻", "两腿一起把板快速横过来，同时压低", "逐渐立刃刹住，上身始终朝山下"], "feel": "板在身体下面横过来，上身稳稳朝山下，停得干脆。", "bad": ["上身跟着板一起转 → 胸口朝山下，只转腿", "一下立刃太猛，往山下扑 → 立刃一点点加", "往山上倒，板滑出去 → 重心留在山下板上"], "sk": "20"}, {"id": "ski21", "name": "C弯（平行换刃）", "type": "reps", "unit": "趟", "target": 2, "tip": "两板一起换刃", "cues": ["斜滑降开始", "两个膝盖一起从山上刃放平，再一起倒向新弯内侧", "板头转向山下，过滚落线", "转到另一个方向的斜滑降停下，左右都练"], "feel": "两只板同时换刃，整个弯没有出现八字。", "bad": ["先迈一只脚，出八字 → 两个膝盖同时倒", "换刃时往后坐，板头飘 → 身体往下山方向送一点"], "sk": "21"}, {"id": "ski22", "name": "双压弯，流畅平行换刃", "type": "reps", "unit": "趟", "target": 2, "tip": "把 C 弯连起来，中间不停", "cues": ["放刃，两板同时换刃", "压住新的外侧板，内侧板也贴着雪", "弯尾收住，紧接着下一个弯", "节奏均匀，用身体起伏带节奏"], "feel": "一个弯接一个弯，换刃顺，中间没有停顿。", "bad": ["弯和弯之间停下来走斜滑降 → 弯尾一收就换刃", "两板硬并拢 → 保持和髋同宽"], "sk": "22"}, {"id": "ski23", "name": "反弓", "type": "reps", "unit": "趟", "target": 2, "tip": "髋往弯里，上身往弯外", "cues": ["转弯时膝盖和髋往弯内侧倒，立刃", "上身往弯外侧倾，肩膀大致和雪面平行", "外侧手低，内侧手高", "练法：转弯时用外侧手去碰外侧膝盖"], "feel": "从侧面看身体像一张反过来的弓，外侧板压得住。", "bad": ["整个人往弯里倒，板尾甩出去 → 弯的是髋，上身往外", "内侧肩掉下去 → 内侧手抬高、往前"], "sk": "23"}, {"id": "ski24", "name": "上下身旋转方向分离", "type": "reps", "unit": "趟", "target": 2, "tip": "胸口一直朝山下", "cues": ["腿和板跟着弯转", "胸口和肩膀一直朝山下", "练法：双手把雪杖横端在胸前，让它始终正对山下", "也可以盯住山下一个固定点滑"], "feel": "弯的后半段，上身相对板子拧向山下。", "bad": ["上身跟着板一起转 → 只让腿转", "扭腰硬拧 → 转动来自大腿在髋关节里转"], "sk": "24"}, {"id": "ski25", "name": "完整上下身分离（反弓+旋转）", "type": "reps", "unit": "趟", "target": 2, "tip": "髋往里，胸朝下", "cues": ["弯的中后段，髋往弯内（反弓）", "同时胸口朝山下（旋转分离）", "外侧肩低一点、略靠后，内侧手和肩在前", "先缓坡中弯，熟了再陡坡短弯"], "feel": "外侧髋像被拧着压在外侧板上，板咬雪很稳。", "bad": ["只做了其中一个 → 反弓和朝山下同时做", "大弯也拧得很多 → 弯越小分离越多，大弯少一些"], "sk": "25"}, {"id": "ski26", "name": "点杖", "type": "reps", "unit": "趟", "target": 2, "tip": "动手腕，点完手回前方", "cues": ["弯快结束时，山下那只手往前下方伸", "手腕一甩，杖尖点在靴子和板头之间、稍靠山下", "点下去的同时换刃，进入下一个弯", "点完手马上回到身体前方"], "feel": "点杖像打拍子，点一下换一次刃。", "bad": ["抡整条胳膊 → 只动手腕", "点完手留在身后，上身被带转 → 手马上回前方", "用杖撑地 → 只是轻点，给节奏"], "sk": "26"}, {"id": "ski27", "name": "两脚力量分配，完全山下脚承重（鹤弯，标枪弯）", "type": "reps", "unit": "趟", "target": 2, "tip": "外侧一只脚滑完整个弯", "cues": ["鹤弯：转弯时把内侧板整只抬离雪面，只用外侧脚滑完这个弯", "换弯时放下这只、抬起另一只", "标枪弯：抬起内侧板，板头朝弯外，斜架在外侧板上方交叉", "只靠外侧板滑完这个弯，先在缓坡慢速做"], "feel": "全部重量都在外侧板上，单脚也站得稳。", "bad": ["抬脚时身体往弯里倒 → 上身往弯外，髋朝山下", "内侧板一抬就失去平衡 → 先在缓坡慢速，弯做大一点"], "sk": "27"}];
+SEED_EX.push(...SKI_EX);SEED_TPL.push({id:'ski',name:'双板滑雪',nost:1,items:SKI_EX.map(e=>({exId:e.id,sets:1}))});
 function seed(){return{v:5,cur:0,exercises:JSON.parse(JSON.stringify(SEED_EX)),templates:JSON.parse(JSON.stringify(SEED_TPL)),sessions:[],active:null,
   settings:{rest:30,strava:{clientId:'296998',clientSecret:'',mode:'merge',tok:null,athlete:''}}}}
 let S=load();if(!S.settings.strava.clientId)S.settings.strava.clientId='296998';
@@ -631,125 +634,6 @@ const pad=n=>String(n).padStart(2,'0');
 const mmss=sec=>{sec=Math.max(0,Math.round(sec));return pad(Math.floor(sec/60))+':'+pad(sec%60)};
 const dur=sec=>{const m=Math.round(sec/60);return m<60?m+' 分钟':Math.floor(m/60)+' 小时 '+(m%60)+' 分'};
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-function fig(ex,cls,map){
-  if(ex&&ex.img)return `<img class="thumb ${cls||''}" src="${ex.img}" alt="">`;
-  const m=muOf(ex),lb=ex?h(ex.name)+'示意图':''; // 内置动作画姿势，自建动作没有姿势数据，画正背面肌肉图
-  return ex&&PZ[ex.dg]&&!map?poses(ex.dg,m,cls,lb):muscles(m,cls,lb);
-}
-function teachDo(e){ // 做动作时看：步骤，最后用一句话收尾
-  return (e.cues&&e.cues.length?`<section class="card"><ol class="cues">${e.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ol></section>`:'')
-    +(e.tip?`<section class="card tipc"><b>${h(e.tip)}</b></section>`:'');
-}
-function teachCheck(e,bare){ // 做完后回想：感觉对不对，有没有犯常见错误
-  const bad=(e.bad||[]).map(x=>{const q=String(x).split('→');return `<li>${h(q[0].trim())}${q[1]?`<em>改：${h(q.slice(1).join('→').trim())}</em>`:''}</li>`}).join('');
-  return (e.feel?`${bare?'':'<h3>做对了的感觉</h3>'}<section class="card"><p>${h(e.feel)}</p></section>`:'')
-    +(bad?`${bare?'':'<h3>常见错误和改法</h3>'}<section class="card"><ul class="cues bad">${bad}</ul></section>`:'');
-}
-const teach=e=>teachDo(e)+teachCheck(e);
-function lastOf(exId){ // 这个动作上一次训练里完成的各组数值
-  for(const s of S.sessions){const it=s.items.find(x=>x.exId===exId&&x.sets.some(y=>y.done));if(it)return it.sets.filter(y=>y.done).map(y=>y.val)}
-  return null;
-}
-function logText(s){
-  const lines=s.items.map(it=>{const dn=it.sets.filter(x=>x.done);if(!dn.length)return null;
-    const v=dn.map(x=>x.val+(x.w?'×'+x.w+'kg':''));const same=v.every(a=>a===v[0]);
-    return it.name+'  '+(same?dn.length+' 组 × '+v[0]:v.join(' / '))+' '+it.unit}).filter(Boolean);
-  return lines.join('\n');
-}
-function weekInfo(){
-  const now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
-  const days=new Set(S.sessions.map(s=>dayKey(s.start)));
-  const wk=[...'一二三四五六日'].map((n,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return{n,hit:days.has(dayKey(d)),today:dayKey(d)===dayKey(now)}});
-  const weekOf=t=>{const d=new Date(t);const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return Math.round(m.getTime()/864e5/7)};
-  const weeks=new Set(S.sessions.map(s=>weekOf(s.start)));let cur=weekOf(now),streak=0;
-  if(!weeks.has(cur))cur--;while(weeks.has(cur)){streak++;cur--}
-  return{wk,streak,count:wk.filter(d=>d.hit).length};
-}
-
-/* ---------- 页面 ---------- */
-function route(){const r=location.hash.slice(1);return['home','me','prefs','moves','ski'].includes(r)?r:'home'}
-function anim(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el.addEventListener('animationend',()=>el.classList.remove(cls),{once:true})}
-let hz;
-function haptic(){ // iPhone 上切换系统开关会有一下轻震，借它给关键操作一点触感；不支持的设备上什么都不发生
-  try{if(!hz){hz=document.createElement('label');hz.setAttribute('aria-hidden','true');hz.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';hz.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hz)}hz.click()}catch(e){}
-}
-function wireHome(){ // 主页的项目是真正的横向分页，页码点跟着滚动走
-  const hp=$('#hp');if(!hp)return;hp.scrollLeft=curIdx()*hp.clientWidth;
-  hp.addEventListener('scroll',()=>{const k=Math.round(hp.scrollLeft/(hp.clientWidth||1));if(k===curIdx())return;S.cur=k;save();haptic();
-    document.querySelectorAll('.pgdots button').forEach((d,q)=>d.classList.toggle('on',q===k))},{passive:true});
-}
-function render(){
-  const r=route(),app=$('#app'),same=ui.k0===r,top=app.scrollTop;
-  app.dataset.r=r;app.innerHTML=({home:vHome,me:vMe,prefs:vSettings,moves:vMoves,ski:vSki})[r]();
-  if(same)app.scrollTop=top;else app.scrollTop=0;ui.k0=r;
-  if(r==='home')wireHome();
-  renderWk();renderSheet();
-}
-const WHO='Koomoo';
-const curIdx=()=>Math.max(0,Math.min(S.cur||0,S.templates.length));   // 等于项目数时表示“新建”那一页
-function vHome(){
-  const k=curIdx(),w=weekInfo(),goal=3,C=2*Math.PI*92,arc=C*Math.min(1,w.count/goal),n=S.templates.length;
-  const page=t=>`<section class="hpage"><button class="ringbtn" data-act="start" data-id="${t.id}" aria-label="开始 ${h(t.name)}">
-      <svg viewBox="0 0 216 216" aria-hidden="true"><circle class="trk" cx="108" cy="108" r="92"/>${arc?`<circle class="arc" cx="108" cy="108" r="92" stroke-dasharray="${arc} ${C}" transform="rotate(-90 108 108)"/>`:''}</svg>
-      <span class="core bear"></span><span class="playb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1.2 1.2 0 0 0 1.8 1l12.4-7.4a1.2 1.2 0 0 0 0-2L8.8 3.6a1.2 1.2 0 0 0-1.8 1z"/></svg></span></button>
-    <h1>${h(t.name)}</h1>
-    <p class="sub">${t.items.length?t.items.length+' 个动作 · '+t.items.reduce((m,i)=>m+i.sets,0)+' 组':'还没有动作，点按添加'}</p></section>`;
-  return `<div class="top"><a class="me" href="#ski">滑雪</a><a class="me" href="#me">${WHO}</a></div>
-  <div class="hpager" id="hp">${S.templates.map(page).join('')}
-    <section class="hpage"><button class="ringbtn plus" data-act="tpl-new" aria-label="新建项目"><svg viewBox="0 0 216 216" aria-hidden="true"><circle class="trk" cx="108" cy="108" r="92"/></svg><span class="core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" style="fill:none;stroke-width:2.6;stroke-linecap:round"/></svg></span></button>
-    <h1>新建项目</h1><p class="sub">从动作库里挑动作，组成自己的训练</p></section>
-  </div>
-  <div class="pgdots">${S.templates.map((x,q)=>`<button class="${q===k?'on':''}" data-act="pg" data-k="${q}" aria-label="${h(x.name)}"></button>`).join('')}<button class="add${k===n?' on':''}" data-act="pg" data-k="${n}" aria-label="新建项目">+</button></div>`;
-}
-function vMoves(){
-  return `<div class="top"><a href="#prefs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>设置</a><span></span></div><div class="head"><h1>动作与要点</h1><button class="btn sm go" data-act="ex-new">添加动作</button></div>
-  <div class="grid">${S.exercises.map(e=>`<button class="tile" data-act="open-ex" data-id="${e.id}">${fig(e)}<b>${h(e.name)}</b><span class="mute small">${e.type==='time'?'计时':e.target+' '+h(e.unit)}</span></button>`).join('')}</div>`;
-}
-function stPill(s){const k=(s.strava||{}).state;return k==='merged'?'<span class="pill ok">已合并</span>':k==='wait'?'<span class="pill wait">等 Apple 健康</span>':k==='done'?'<span class="pill ok">已同步</span>':k==='busy'?'<span class="pill wait">上传中</span>':k==='retry'?'<span class="pill wait">等待重试</span>':k==='error'?'<span class="pill bad">同步失败</span>':'<span class="pill">未同步</span>'}
-function vMe(){
-  const w=weekInfo();
-  const list=S.sessions.length?`<section class="card" style="gap:0;padding-top:2px;padding-bottom:2px">${S.sessions.map(s=>{const d=new Date(s.start);
-    return `<button class="hrow" data-act="open-session" data-id="${s.id}"><span class="date">${d.getMonth()+1}/${d.getDate()}</span><span class="grow"><b>${h(s.name)}</b><br><span class="mute small">${dur((s.end-s.start)/1000)} · ${s.items.reduce((a,i)=>a+i.sets.filter(x=>x.done).length,0)} 组</span></span>${stPill(s)}</button>`}).join('')}</section>`
-    :'<section class="card"><p class="mute">还没有记录。完成第一次训练后会出现在这里。</p></section>';
-  return `<div class="top"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>主页</a><a href="#prefs" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.8"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="9.3" stroke-width="2.6" stroke-dasharray="2.9 4.4" stroke-linecap="butt"/></svg></a></div>
-  <h1>${WHO}</h1>
-  <section class="card"><div class="stats"><div><b>${S.sessions.length}</b><span class="mute small">累计训练</span></div><div><b>${w.count}</b><span class="mute small">本周天数</span></div><div><b>${w.streak}</b><span class="mute small">连续周数</span></div></div>
-  <div class="week">${w.wk.map(d=>`<div class="day${d.hit?' hit':''}${d.today?' today':''}"><i></i>${d.n}</div>`).join('')}</div></section>
-  <h3>历史记录</h3>${list}`;
-}
-function vSettings(){
-  const c=S.settings.strava,preview=/claude/.test(location.host),ok=!!c.tok,t=S.templates[Math.min(curIdx(),S.templates.length-1)],open=ui.stOpen||!ok;
-  return `<div class="top"><a href="#me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>返回</a><span></span></div><h1>设置</h1>
-  <h3>训练</h3>
-  <section class="card list">
-    ${t?`<button class="lrow" data-act="open-tpl" data-id="${t.id}" data-edit="1"><span class="grow">编辑“${h(t.name)}”</span><span class="mute">${t.items.length} 个动作</span></button><button class="lrow" data-act="tpl-new"><span class="grow">新建项目</span></button>`:'<button class="lrow" data-act="tpl-new"><span class="grow">新建项目</span></button>'}
-    <a class="lrow" href="#moves"><span class="grow">动作与要点</span><span class="mute">${S.exercises.length} 个</span></a>
-    <a class="lrow" href="#ski"><span class="grow">双板滑雪练习</span><span class="mute">${SKI_EX.length} 个</span></a>
-
-  </section>
-  <h3>提示音</h3>
-  <section class="card list">
-    <button class="lrow nochev" data-act="snd-test"><span class="grow">试听提示音</span><span class="mute">点一下</span></button>
-    <div class="lrow nochev"><span class="grow">静音模式下也出声</span><button class="sw${S.settings.loud?' on':''}" data-act="snd-loud" role="switch" aria-checked="${!!S.settings.loud}" aria-label="静音模式下也出声"><i></i></button></div>
-  </section>
-  <p class="foot">倒数的每一秒、开始计时、达到目标秒数、休息结束时会响。iPhone 开着静音时默认不出声；打开上面的开关后静音时也会响，但会让正在播放的音乐暂停。</p>
-  <h3>Strava</h3>
-  <section class="card list"><div class="lrow nochev"><span class="grow">${ok?'已连接'+(c.athlete?' · '+h(c.athlete):''):'未连接'}</span>${ok?`<button class="btn sm" data-act="st-toggle">${ui.stOpen?'收起':'管理'}</button>`:''}</div></section>
-  ${preview?'<p class="note">这个预览页面会拦截发往 Strava 的请求，连接和上传只在你自己的网址上生效。</p>':''}
-  ${ui.msg?`<p class="note">${h(ui.msg)}</p>`:''}
-  ${open?`<section class="card">
-    ${ok?'':'<ol class="steps"><li>打开 strava.com/settings/api，在“客户端密钥”一栏点“显示”，复制那串字符</li><li>粘贴到下面的 Client Secret</li><li>点“连接 Strava”并授权</li></ol>'}
-    <div class="two"><label class="f" for="st-id">Client ID<input id="st-id" type="text" inputmode="numeric" data-f="st-id" value="${h(c.clientId)}"></label><label class="f" for="st-sec">Client Secret<input id="st-sec" type="password" data-f="st-sec" value="${h(c.clientSecret)}"></label></div>
-    ${c.clientId&&c.clientSecret?`<a class="btn go" href="${h(authUrl())}">${ok?'重新授权':'连接 Strava'}</a>`:'<p class="mute small">填好两项后出现连接按钮</p>'}
-    <label class="f" for="st-paste">授权后没有自动回到 App？把跳转后的完整网址粘贴到这里<input id="st-paste" type="text" placeholder="https://…?code=…"></label>
-    <button class="btn" data-act="st-paste">用这个网址完成连接</button>
-    ${ok?'<button class="btn ghost" data-act="st-off" data-confirm="断开 Strava 连接？|断开连接">断开连接</button>':''}
-  </section>`:''}
-  ${ok&&c.noRead?`<p class="note">需要重新授权一次，App 才能找到 Apple 健康导入的记录。<a href="${h(authUrl())}">现在重新授权</a></p>`:''}
-  <p class="foot">训练结束后，先等 Apple Watch 的这次训练从 Apple 健康导入 Strava，再把动作和每组的数值写进那一条；3 小时内没等到，就自己新建一条。之前 App 单独建的会并进 Apple 那条。</p>
-  <p class="foot">训练记录只保存在这台手机上。版本 27</p>`;
-}
-
 /* ---------- 双板滑雪示意图（第 27 版）：和力量动作同一套画法。俯视图里 y 往下是下山方向，角度 0° 朝右、90° 朝山下 ---------- */
 const SKF=(()=>{
   const R=Math.PI/180,pt=p=>r1(p[0])+' '+r1(p[1]),U=a=>[Math.cos(a*R),Math.sin(a*R)],N=a=>[-Math.sin(a*R),Math.cos(a*R)];
@@ -813,20 +697,123 @@ const SKF=(()=>{
 })();
 const skiFig=(id,cls)=>SKF[id]?SKF[id]().replace('class="fig pz skf"',`class="fig pz skf ${cls||''}"`):'';
 
-
-/* ---------- 双板滑雪练习（第 26 版）：教学视频目录第 13–27 项，写法和力量动作一样 ---------- */
-const SKI_LV=["中级 · 所有雪道", "高级", "大神级"],SKI_EX=[{"id": "13", "lv": 0, "t": "31:45", "name": "静态8字收平行练习", "tip": "先放平，再转腿收回", "cues": ["平地站好，摆一个小八字：板头靠近，板尾分开", "重心压到一只板上，另一只板放平", "转动大腿，把放平的板收回来，和承重的板平行", "换另一边，左右轮流做"], "feel": "板在脚底下轻松转过来，上身一直朝前不动。", "bad": ["板立着刃转，卡住转不动 → 先放平再转", "扭上身带板 → 只转腿，上身朝前", "收板时重心跟过去 → 重心留在承重的板上"]}, {"id": "14", "lv": 0, "t": "35:12", "name": "横滑降", "tip": "放膝盖就滑，推膝盖就停", "cues": ["双板横在坡上，和下山方向垂直，用山上的刃卡住停稳", "膝盖和脚踝一起往山下放，板变平，人横着往下滑", "膝盖往山上推，重新立刃，停住", "滑一段、停一下，反复练"], "feel": "速度完全由膝盖控制，想滑就滑，想停就停。", "bad": ["身体往山上靠，板从脚下滑走 → 上身稍微朝山下，重心偏山下脚", "板头先往下掉 → 重心往后收一点", "板尾先往下掉 → 重心往前移一点"]}, {"id": "15", "lv": 0, "t": "37:00", "name": "横滑降落叶飘", "tip": "压前脚掌往前飘，压脚跟往后飘", "cues": ["先做横滑降", "压前脚掌，板头先往下，人斜着往前下方滑", "压脚跟，板尾先往下，人斜着往后下方滑", "前后交替，像落叶左右飘"], "feel": "只靠脚底前后压力换方向，板一直横着。", "bad": ["弯腰或往下坐来换方向 → 上身不动，只换脚底压力", "板转过了下山方向 → 动作小一点，一直用同一侧的刃"]}, {"id": "16", "lv": 0, "t": "38:21", "name": "斜滑降", "tip": "雪上只留两条干净的线", "cues": ["双板平行，斜着横穿雪道", "两板都立在山上一侧的刃上", "山上那只板和山上的髋、肩稍微在前", "重心多放在山下板上，两个方向都练"], "feel": "板稳稳切着雪走，不往下侧滑。", "bad": ["留下一片擦痕，板往下滑 → 膝盖往山上靠，多立一点刃", "身体往山上倒 → 上身往山下侧稍微倾"]}, {"id": "17", "lv": 0, "t": "41:54", "name": "犁式八字入弯平行出弯", "tip": "过了滚落线再收内侧板", "cues": ["斜滑降中，把山上那只板的板尾推开成八字", "重心移到这只板（外侧板）上，板头转向山下", "过了滚落线，把内侧板放平收回来，两板平行", "平行滑完这个弯，接斜滑降"], "feel": "下半个弯两板平行一起走，外侧板一直踩得很实。", "bad": ["一直八字不收 → 过了滚落线就收内侧板", "收板时重心跑到内侧板 → 重心留在外侧板", "收得太早站不稳 → 先晚一点收，熟了再提前"]}, {"id": "18", "lv": 0, "t": "43:09", "name": "一千只脚", "tip": "步子小、频率快", "cues": ["缓坡上开始转弯", "把内侧板抬起一点，板头朝转弯方向迈一小步", "外侧板跟上，再迈、再跟", "一个弯里走很多步，用脚把弯「走」出来"], "feel": "每一步都能单脚站稳，左右换重心很快。", "bad": ["步子太大站不稳 → 迈小步", "往后坐 → 重心放在脚掌中间，上身朝前下方", "上身跟着乱晃 → 上身安静，只动脚"]}, {"id": "19", "lv": 0, "t": "44:16", "name": "海浪弯", "q": "不确定视频里指哪个练习，这里按花环弯写", "tip": "放刃往下飘，立刃转回来", "cues": ["斜滑降开始", "放刃，让板头往山下飘一小段", "立刃，把板转回山上方向", "再放、再立，一路下来像一串波浪，两个方向都练"], "feel": "板在放刃和立刃之间来回切换，始终不过滚落线。", "bad": ["转过了滚落线 → 往下飘一点就转回来", "放刃时身体往山上倒 → 上身稍微朝山下"]}, {"id": "20", "lv": 0, "t": "46:20", "name": "J弯（平行刹车，冰球刹）", "tip": "只转腿，不转上身", "cues": ["J 弯：斜滑降或缓坡直滑降中，两板平行一起往山上转，转到停住", "冰球刹：直滑降中先稍微站高，让板变轻", "两腿一起把板快速横过来，同时压低", "逐渐立刃刹住，上身始终朝山下"], "feel": "板在身体下面横过来，上身稳稳朝山下，停得干脆。", "bad": ["上身跟着板一起转 → 胸口朝山下，只转腿", "一下立刃太猛，往山下扑 → 立刃一点点加", "往山上倒，板滑出去 → 重心留在山下板上"]}, {"id": "21", "lv": 0, "t": "49:17", "name": "C弯（平行换刃）", "tip": "两板一起换刃", "cues": ["斜滑降开始", "两个膝盖一起从山上刃放平，再一起倒向新弯内侧", "板头转向山下，过滚落线", "转到另一个方向的斜滑降停下，左右都练"], "feel": "两只板同时换刃，整个弯没有出现八字。", "bad": ["先迈一只脚，出八字 → 两个膝盖同时倒", "换刃时往后坐，板头飘 → 身体往下山方向送一点"]}, {"id": "22", "lv": 0, "t": "53:09", "name": "双压弯，流畅平行换刃", "q": "不确定「双压」具体指什么，这里按连续平行弯写", "tip": "把 C 弯连起来，中间不停", "cues": ["放刃，两板同时换刃", "压住新的外侧板，内侧板也贴着雪", "弯尾收住，紧接着下一个弯", "节奏均匀，用身体起伏带节奏"], "feel": "一个弯接一个弯，换刃顺，中间没有停顿。", "bad": ["弯和弯之间停下来走斜滑降 → 弯尾一收就换刃", "两板硬并拢 → 保持和髋同宽"]}, {"id": "23", "lv": 1, "t": "55:13", "name": "反弓", "tip": "髋往弯里，上身往弯外", "cues": ["转弯时膝盖和髋往弯内侧倒，立刃", "上身往弯外侧倾，肩膀大致和雪面平行", "外侧手低，内侧手高", "练法：转弯时用外侧手去碰外侧膝盖"], "feel": "从侧面看身体像一张反过来的弓，外侧板压得住。", "bad": ["整个人往弯里倒，板尾甩出去 → 弯的是髋，上身往外", "内侧肩掉下去 → 内侧手抬高、往前"]}, {"id": "24", "lv": 1, "t": "58:15", "name": "上下身旋转方向分离", "tip": "胸口一直朝山下", "cues": ["腿和板跟着弯转", "胸口和肩膀一直朝山下", "练法：双手把雪杖横端在胸前，让它始终正对山下", "也可以盯住山下一个固定点滑"], "feel": "弯的后半段，上身相对板子拧向山下。", "bad": ["上身跟着板一起转 → 只让腿转", "扭腰硬拧 → 转动来自大腿在髋关节里转"]}, {"id": "25", "lv": 1, "t": "59:46", "name": "完整上下身分离（反弓+旋转）", "tip": "髋往里，胸朝下", "cues": ["弯的中后段，髋往弯内（反弓）", "同时胸口朝山下（旋转分离）", "外侧肩低一点、略靠后，内侧手和肩在前", "先缓坡中弯，熟了再陡坡短弯"], "feel": "外侧髋像被拧着压在外侧板上，板咬雪很稳。", "bad": ["只做了其中一个 → 反弓和朝山下同时做", "大弯也拧得很多 → 弯越小分离越多，大弯少一些"]}, {"id": "26", "lv": 1, "t": "1:01:15", "name": "点杖", "tip": "动手腕，点完手回前方", "cues": ["弯快结束时，山下那只手往前下方伸", "手腕一甩，杖尖点在靴子和板头之间、稍靠山下", "点下去的同时换刃，进入下一个弯", "点完手马上回到身体前方"], "feel": "点杖像打拍子，点一下换一次刃。", "bad": ["抡整条胳膊 → 只动手腕", "点完手留在身后，上身被带转 → 手马上回前方", "用杖撑地 → 只是轻点，给节奏"]}, {"id": "27", "lv": 2, "t": "1:06:33", "name": "两脚力量分配，完全山下脚承重（鹤弯，标枪弯）", "q": "不确定鹤弯在视频里的具体做法", "tip": "外侧一只脚滑完整个弯", "cues": ["鹤弯：转弯时把内侧板整只抬离雪面，只用外侧脚滑完这个弯", "换弯时放下这只、抬起另一只", "标枪弯：抬起内侧板，板头朝弯外，斜架在外侧板上方交叉", "只靠外侧板滑完这个弯，先在缓坡慢速做"], "feel": "全部重量都在外侧板上，单脚也站得稳。", "bad": ["抬脚时身体往弯里倒 → 上身往弯外，髋朝山下", "内侧板一抬就失去平衡 → 先在缓坡慢速，弯做大一点"]}];
-function vSki(){
-  if(ui.k0&&ui.k0!=='ski')ui.skiBack=ui.k0==='prefs'?'prefs':'home';   // 从哪里进来就回到哪里
-  const back=ui.skiBack||'home';
-  return `<div class="top"><a href="#${back}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${back==='prefs'?'设置':'主页'}</a><span></span></div><div class="head"><h1>双板滑雪练习</h1></div>
-  ${SKI_LV.map((lv,i)=>`<h3>${h(lv)}</h3><div class="grid">${SKI_EX.filter(d=>d.lv===i).map(d=>`<button class="tile" data-act="open-ski" data-id="${d.id}">${skiFig(d.id)}<span class="no">${d.id}</span><b>${h(d.name)}</b><span class="mute small">视频 ${h(d.t)}</span></button>`).join('')}</div>`).join('')}`;
+function fig(ex,cls,map){
+  if(ex&&ex.img)return `<img class="thumb ${cls||''}" src="${ex.img}" alt="">`;
+  if(ex&&ex.sk&&SKF[ex.sk])return skiFig(ex.sk,cls); // 双板滑雪的练习画示意图
+  const m=muOf(ex),lb=ex?h(ex.name)+'示意图':''; // 内置动作画姿势，自建动作没有姿势数据，画正背面肌肉图
+  return ex&&PZ[ex.dg]&&!map?poses(ex.dg,m,cls,lb):muscles(m,cls,lb);
 }
-function shSki(s){
-  const d=SKI_EX.find(x=>x.id===s.id);if(!d)return shHead('练习不存在');
-  return shHead(h(d.name))+`<div class="body">${skiFig(d.id,'figbig')}<p class="mute small" style="text-align:center">视频 ${h(d.t)}${d.q?' · '+h(d.q):''}</p>
-    ${teach(d)}</div>
-    <footer><button class="btn go" data-act="close">知道了</button></footer>`;
+function teachDo(e){ // 做动作时看：步骤，最后用一句话收尾
+  return (e.cues&&e.cues.length?`<section class="card"><ol class="cues">${e.cues.map(c=>`<li>${h(c)}</li>`).join('')}</ol></section>`:'')
+    +(e.tip?`<section class="card tipc"><b>${h(e.tip)}</b></section>`:'');
+}
+function teachCheck(e,bare){ // 做完后回想：感觉对不对，有没有犯常见错误
+  const bad=(e.bad||[]).map(x=>{const q=String(x).split('→');return `<li>${h(q[0].trim())}${q[1]?`<em>改：${h(q.slice(1).join('→').trim())}</em>`:''}</li>`}).join('');
+  return (e.feel?`${bare?'':'<h3>做对了的感觉</h3>'}<section class="card"><p>${h(e.feel)}</p></section>`:'')
+    +(bad?`${bare?'':'<h3>常见错误和改法</h3>'}<section class="card"><ul class="cues bad">${bad}</ul></section>`:'');
+}
+const teach=e=>teachDo(e)+teachCheck(e);
+function lastOf(exId){ // 这个动作上一次训练里完成的各组数值
+  for(const s of S.sessions){const it=s.items.find(x=>x.exId===exId&&x.sets.some(y=>y.done));if(it)return it.sets.filter(y=>y.done).map(y=>y.val)}
+  return null;
+}
+function logText(s){
+  const lines=s.items.map(it=>{const dn=it.sets.filter(x=>x.done);if(!dn.length)return null;
+    const v=dn.map(x=>x.val+(x.w?'×'+x.w+'kg':''));const same=v.every(a=>a===v[0]);
+    return it.name+'  '+(same?dn.length+' 组 × '+v[0]:v.join(' / '))+' '+it.unit}).filter(Boolean);
+  return lines.join('\n');
+}
+function weekInfo(){
+  const now=new Date(),mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
+  const days=new Set(S.sessions.map(s=>dayKey(s.start)));
+  const wk=[...'一二三四五六日'].map((n,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return{n,hit:days.has(dayKey(d)),today:dayKey(d)===dayKey(now)}});
+  const weekOf=t=>{const d=new Date(t);const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return Math.round(m.getTime()/864e5/7)};
+  const weeks=new Set(S.sessions.map(s=>weekOf(s.start)));let cur=weekOf(now),streak=0;
+  if(!weeks.has(cur))cur--;while(weeks.has(cur)){streak++;cur--}
+  return{wk,streak,count:wk.filter(d=>d.hit).length};
+}
+
+/* ---------- 页面 ---------- */
+function route(){const r=location.hash.slice(1);return['home','me','prefs','moves'].includes(r)?r:'home'}
+function anim(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);el.addEventListener('animationend',()=>el.classList.remove(cls),{once:true})}
+let hz;
+function haptic(){ // iPhone 上切换系统开关会有一下轻震，借它给关键操作一点触感；不支持的设备上什么都不发生
+  try{if(!hz){hz=document.createElement('label');hz.setAttribute('aria-hidden','true');hz.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';hz.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hz)}hz.click()}catch(e){}
+}
+function wireHome(){ // 主页的项目是真正的横向分页，页码点跟着滚动走
+  const hp=$('#hp');if(!hp)return;hp.scrollLeft=curIdx()*hp.clientWidth;
+  hp.addEventListener('scroll',()=>{const k=Math.round(hp.scrollLeft/(hp.clientWidth||1));if(k===curIdx())return;S.cur=k;save();haptic();
+    document.querySelectorAll('.pgdots button').forEach((d,q)=>d.classList.toggle('on',q===k))},{passive:true});
+}
+function render(){
+  const r=route(),app=$('#app'),same=ui.k0===r,top=app.scrollTop;
+  app.dataset.r=r;app.innerHTML=({home:vHome,me:vMe,prefs:vSettings,moves:vMoves})[r]();
+  if(same)app.scrollTop=top;ui.k0=r;
+  if(r==='home')wireHome();
+  renderWk();renderSheet();
+}
+const WHO='Koomoo';
+const curIdx=()=>Math.max(0,Math.min(S.cur||0,S.templates.length));   // 等于项目数时表示“新建”那一页
+function vHome(){
+  const k=curIdx(),w=weekInfo(),goal=3,C=2*Math.PI*92,arc=C*Math.min(1,w.count/goal),n=S.templates.length;
+  const page=t=>`<section class="hpage"><button class="ringbtn" data-act="start" data-id="${t.id}" aria-label="开始 ${h(t.name)}">
+      <svg viewBox="0 0 216 216" aria-hidden="true"><circle class="trk" cx="108" cy="108" r="92"/>${arc?`<circle class="arc" cx="108" cy="108" r="92" stroke-dasharray="${arc} ${C}" transform="rotate(-90 108 108)"/>`:''}</svg>
+      <span class="core bear"></span><span class="playb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1.2 1.2 0 0 0 1.8 1l12.4-7.4a1.2 1.2 0 0 0 0-2L8.8 3.6a1.2 1.2 0 0 0-1.8 1z"/></svg></span></button>
+    <h1>${h(t.name)}</h1>
+    <p class="sub">${t.items.length?t.items.length+' 个动作 · '+t.items.reduce((m,i)=>m+i.sets,0)+' 组':'还没有动作，点按添加'}</p></section>`;
+  return `<div class="top"><span></span><a class="me" href="#me">${WHO}</a></div>
+  <div class="hpager" id="hp">${S.templates.map(page).join('')}
+    <section class="hpage"><button class="ringbtn plus" data-act="tpl-new" aria-label="新建项目"><svg viewBox="0 0 216 216" aria-hidden="true"><circle class="trk" cx="108" cy="108" r="92"/></svg><span class="core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" style="fill:none;stroke-width:2.6;stroke-linecap:round"/></svg></span></button>
+    <h1>新建项目</h1><p class="sub">从动作库里挑动作，组成自己的训练</p></section>
+  </div>
+  <div class="pgdots">${S.templates.map((x,q)=>`<button class="${q===k?'on':''}" data-act="pg" data-k="${q}" aria-label="${h(x.name)}"></button>`).join('')}<button class="add${k===n?' on':''}" data-act="pg" data-k="${n}" aria-label="新建项目">+</button></div>`;
+}
+function vMoves(){
+  return `<div class="top"><a href="#prefs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>设置</a><span></span></div><div class="head"><h1>动作与要点</h1><button class="btn sm go" data-act="ex-new">添加动作</button></div>
+  <div class="grid">${S.exercises.map(e=>`<button class="tile" data-act="open-ex" data-id="${e.id}">${fig(e)}<b>${h(e.name)}</b><span class="mute small">${e.type==='time'?'计时':e.target+' '+h(e.unit)}</span></button>`).join('')}</div>`;
+}
+function stPill(s){const k=(s.strava||{}).state;return k==='merged'?'<span class="pill ok">已合并</span>':k==='wait'?'<span class="pill wait">等 Apple 健康</span>':k==='done'?'<span class="pill ok">已同步</span>':k==='busy'?'<span class="pill wait">上传中</span>':k==='retry'?'<span class="pill wait">等待重试</span>':k==='error'?'<span class="pill bad">同步失败</span>':'<span class="pill">未同步</span>'}
+function vMe(){
+  const w=weekInfo();
+  const list=S.sessions.length?`<section class="card" style="gap:0;padding-top:2px;padding-bottom:2px">${S.sessions.map(s=>{const d=new Date(s.start);
+    return `<button class="hrow" data-act="open-session" data-id="${s.id}"><span class="date">${d.getMonth()+1}/${d.getDate()}</span><span class="grow"><b>${h(s.name)}</b><br><span class="mute small">${dur((s.end-s.start)/1000)} · ${s.items.reduce((a,i)=>a+i.sets.filter(x=>x.done).length,0)} 组</span></span>${stPill(s)}</button>`}).join('')}</section>`
+    :'<section class="card"><p class="mute">还没有记录。完成第一次训练后会出现在这里。</p></section>';
+  return `<div class="top"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>主页</a><a href="#prefs" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.8"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="9.3" stroke-width="2.6" stroke-dasharray="2.9 4.4" stroke-linecap="butt"/></svg></a></div>
+  <h1>${WHO}</h1>
+  <section class="card"><div class="stats"><div><b>${S.sessions.length}</b><span class="mute small">累计训练</span></div><div><b>${w.count}</b><span class="mute small">本周天数</span></div><div><b>${w.streak}</b><span class="mute small">连续周数</span></div></div>
+  <div class="week">${w.wk.map(d=>`<div class="day${d.hit?' hit':''}${d.today?' today':''}"><i></i>${d.n}</div>`).join('')}</div></section>
+  <h3>历史记录</h3>${list}`;
+}
+function vSettings(){
+  const c=S.settings.strava,preview=/claude/.test(location.host),ok=!!c.tok,t=S.templates[Math.min(curIdx(),S.templates.length-1)],open=ui.stOpen||!ok;
+  return `<div class="top"><a href="#me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>返回</a><span></span></div><h1>设置</h1>
+  <h3>训练</h3>
+  <section class="card list">
+    ${t?`<button class="lrow" data-act="open-tpl" data-id="${t.id}" data-edit="1"><span class="grow">编辑“${h(t.name)}”</span><span class="mute">${t.items.length} 个动作</span></button><button class="lrow" data-act="tpl-new"><span class="grow">新建项目</span></button>`:'<button class="lrow" data-act="tpl-new"><span class="grow">新建项目</span></button>'}
+    <a class="lrow" href="#moves"><span class="grow">动作与要点</span><span class="mute">${S.exercises.length} 个</span></a>
+
+  </section>
+  <h3>提示音</h3>
+  <section class="card list">
+    <button class="lrow nochev" data-act="snd-test"><span class="grow">试听提示音</span><span class="mute">点一下</span></button>
+    <div class="lrow nochev"><span class="grow">静音模式下也出声</span><button class="sw${S.settings.loud?' on':''}" data-act="snd-loud" role="switch" aria-checked="${!!S.settings.loud}" aria-label="静音模式下也出声"><i></i></button></div>
+  </section>
+  <p class="foot">倒数的每一秒、开始计时、达到目标秒数、休息结束时会响。iPhone 开着静音时默认不出声；打开上面的开关后静音时也会响，但会让正在播放的音乐暂停。</p>
+  <h3>Strava</h3>
+  <section class="card list"><div class="lrow nochev"><span class="grow">${ok?'已连接'+(c.athlete?' · '+h(c.athlete):''):'未连接'}</span>${ok?`<button class="btn sm" data-act="st-toggle">${ui.stOpen?'收起':'管理'}</button>`:''}</div></section>
+  ${preview?'<p class="note">这个预览页面会拦截发往 Strava 的请求，连接和上传只在你自己的网址上生效。</p>':''}
+  ${ui.msg?`<p class="note">${h(ui.msg)}</p>`:''}
+  ${open?`<section class="card">
+    ${ok?'':'<ol class="steps"><li>打开 strava.com/settings/api，在“客户端密钥”一栏点“显示”，复制那串字符</li><li>粘贴到下面的 Client Secret</li><li>点“连接 Strava”并授权</li></ol>'}
+    <div class="two"><label class="f" for="st-id">Client ID<input id="st-id" type="text" inputmode="numeric" data-f="st-id" value="${h(c.clientId)}"></label><label class="f" for="st-sec">Client Secret<input id="st-sec" type="password" data-f="st-sec" value="${h(c.clientSecret)}"></label></div>
+    ${c.clientId&&c.clientSecret?`<a class="btn go" href="${h(authUrl())}">${ok?'重新授权':'连接 Strava'}</a>`:'<p class="mute small">填好两项后出现连接按钮</p>'}
+    <label class="f" for="st-paste">授权后没有自动回到 App？把跳转后的完整网址粘贴到这里<input id="st-paste" type="text" placeholder="https://…?code=…"></label>
+    <button class="btn" data-act="st-paste">用这个网址完成连接</button>
+    ${ok?'<button class="btn ghost" data-act="st-off" data-confirm="断开 Strava 连接？|断开连接">断开连接</button>':''}
+  </section>`:''}
+  ${ok&&c.noRead?`<p class="note">需要重新授权一次，App 才能找到 Apple 健康导入的记录。<a href="${h(authUrl())}">现在重新授权</a></p>`:''}
+  <p class="foot">训练结束后，先等 Apple Watch 的这次训练从 Apple 健康导入 Strava，再把动作和每组的数值写进那一条；3 小时内没等到，就自己新建一条。之前 App 单独建的会并进 Apple 那条。</p>
+  <p class="foot">训练记录只保存在这台手机上。版本 28</p>`;
 }
 
 /* ---------- 弹层 ---------- */
@@ -835,7 +822,7 @@ function renderSheet(){
   if(!s){ui.ps='';if(!prev){el.classList.remove('on','out');el.innerHTML='';return}
     const tok=ui.sTok=(ui.sTok||0)+1;el.classList.add('out');setTimeout(()=>{if(ui.sTok!==tok)return;el.classList.remove('on','out');el.innerHTML=''},300);return}
   ui.sTok=(ui.sTok||0)+1;el.classList.remove('out');el.classList.add('on');
-  el.innerHTML='<div class="sheet'+(s.t==='ask'?' bare':'')+'" role="dialog" aria-modal="true">'+({tpl:shTpl,ex:shEx,exEdit:shExEdit,pick:shPick,session:shSession,drop:shDrop,ask:shAsk,ski:shSki})[s.t](s)+'</div>';
+  el.innerHTML='<div class="sheet'+(s.t==='ask'?' bare':'')+'" role="dialog" aria-modal="true">'+({tpl:shTpl,ex:shEx,exEdit:shExEdit,pick:shPick,session:shSession,drop:shDrop,ask:shAsk})[s.t](s)+'</div>';
   const nb=el.querySelector('.body');
   if(prev===key){if(nb)nb.scrollTop=top}else if(!prev){anim(el,'dimIn');anim(el.firstChild,'sheetIn')}else anim(el.firstChild,'fadeIn');
   ui.ps=key;
@@ -1037,7 +1024,7 @@ function finishWorkout(){
   S.sessions.unshift(s);S.active=null;T=null;ui.wk=false;save();
   try{wake&&wake.release()}catch(e){}
   ui.sheet={t:'session',id:s.id};if(route()!=='home'){ui.keep=true;location.hash='home'}render();
-  if(S.settings.strava.tok){s.strava={state:'wait',msg:''};save();sweep(true)}
+  if(S.settings.strava.tok&&!(S.templates.find(x=>x.id===a.tplId)||{}).nost){s.strava={state:'wait',msg:''};save();sweep(true)} // 双板滑雪项目不传 Strava
 }
 
 /* ---------- Strava ---------- */
@@ -1144,7 +1131,6 @@ const A={
   pick(b){curTpl().items.push({exId:b.dataset.id,sets:3});save();b.textContent='已添加';return false},
   start(b){prime();startWorkout(b.dataset.id);return false},
   'open-ex'(b){ui.sheet={t:'ex',id:b.dataset.id,back:b.dataset.back}},
-  'open-ski'(b){ui.sheet={t:'ski',id:b.dataset.id}},
   'ex-new'(){ui.sheet={t:'exEdit',id:null}},
   'ex-edit'(b){ui.sheet={t:'exEdit',id:b.dataset.id}},
   'ex-noimg'(b){delete exById(b.dataset.id).img;save()},
@@ -1233,7 +1219,7 @@ let rp=null;
 document.addEventListener('pointerdown',ev=>{const b=ev.target.closest('[data-act=bump]');if(!b)return;const d=b.dataset.d;clearTimeout(rp);
   rp=setTimeout(function go(){lpFired=true;A.bump({dataset:{d}});const a=S.active,it=a&&curItem(),st=it&&(a.ed!=null&&it.sets[a.ed]?it.sets[a.ed]:it.sets.find(x=>!x.done)),inp=$('.stepper input');if(inp&&st)inp.value=st.val;rp=setTimeout(go,90)},420)});
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(rp);rp=null},true));
-const DEPTH={home:0,me:1,prefs:2,moves:3,ski:3};
+const DEPTH={home:0,me:1,prefs:2,moves:3};
 window.addEventListener('hashchange',()=>{
   const from=ui.k0||'home',to=route(),app=$('#app');let g=null;
   if(ui.keep)ui.keep=false;else ui.sheet=null;
@@ -1263,6 +1249,11 @@ applyAudio();
 tick=setInterval(paintTick,250);
 if((S.v||1)<4){S.settings.rest=30;S.cur=0;S.v=4;save()} // 第 4 版：休息统一 30 秒，支持多个项目
 if((S.v||1)<5){S.sessions.forEach(x=>{const t=x.strava;if(!t)return;delete t.hr;delete t.maxHr;if(t.state==='pending'){t.state='none';t.msg=''}else if(t.state==='done')t.msg=''});S.v=5;save()} // 第 5 版：去掉 Apple Watch 和心率
+if((S.v||1)<6){ // 第 6 版：加上双板滑雪项目，放在已有项目后面
+  SKI_EX.forEach(n=>{if(!exById(n.id))S.exercises.push(JSON.parse(JSON.stringify(n)))});
+  if(!S.templates.some(x=>x.id==='ski'))S.templates.push(JSON.parse(JSON.stringify(SEED_TPL.find(x=>x.id==='ski'))));
+  S.v=6;save();
+}
 if(S.active){ui.wk=true;keepAwake()} // 训练没结束就一直停在训练里
 render();
 (function(){

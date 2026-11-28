@@ -453,8 +453,14 @@ body:has(#wk.on) .bear,body:has(#sheet.on) .bear{animation-play-state:paused}
 .hero .stepper input.big{width:76px}
 .hero .stepper .u{font:600 14px var(--round);color:var(--mute);align-self:flex-end;margin:0 4px 9px -4px;white-space:nowrap}
 .hero .undo{position:absolute;top:8px;right:8px;min-height:28px;padding:0 10px;border-radius:99px;background:var(--h-cream2);border:2px solid var(--h-line);font:600 12px var(--round);color:var(--h-ink)}
-/* ===== 第 26 版：双板滑雪练习，版式同「动作与要点」 ===== */
-.tile .skino{font:800 30px/1 var(--round);color:var(--mute);opacity:.6;margin:2px 0 10px}
+/* ===== 第 26–27 版：双板滑雪练习，版式同「动作与要点」，示意图和力量动作同一套画法 ===== */
+.pz .trk{fill:none;stroke:var(--hot);stroke-width:2.2;stroke-dasharray:4.5 4;stroke-linecap:round;stroke-linejoin:round}
+.pz .ln{fill:none;stroke:var(--hot);stroke-width:1.8;stroke-linecap:round}
+.pz .arw{fill:none;stroke:var(--hot);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pz .rng{fill:none;stroke:var(--hot);stroke-width:2.2}
+.pz .sl{font:600 6.5px var(--body);fill:var(--mute)}
+.tile .skf .sl{display:none}
+.pz.skf.figbig{max-height:200px}
 </style>
 </head>
 <body>
@@ -741,8 +747,72 @@ function vSettings(){
   </section>`:''}
   ${ok&&c.noRead?`<p class="note">需要重新授权一次，App 才能找到 Apple 健康导入的记录。<a href="${h(authUrl())}">现在重新授权</a></p>`:''}
   <p class="foot">训练结束后，先等 Apple Watch 的这次训练从 Apple 健康导入 Strava，再把动作和每组的数值写进那一条；3 小时内没等到，就自己新建一条。之前 App 单独建的会并进 Apple 那条。</p>
-  <p class="foot">训练记录只保存在这台手机上。版本 26</p>`;
+  <p class="foot">训练记录只保存在这台手机上。版本 27</p>`;
 }
+
+/* ---------- 双板滑雪示意图（第 27 版）：和力量动作同一套画法。俯视图里 y 往下是下山方向，角度 0° 朝右、90° 朝山下 ---------- */
+const SKF=(()=>{
+  const R=Math.PI/180,pt=p=>r1(p[0])+' '+r1(p[1]),U=a=>[Math.cos(a*R),Math.sin(a*R)],N=a=>[-Math.sin(a*R),Math.cos(a*R)];
+  const add=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k];
+  function ski(c,a,cls,L,nb){L=L||30;const u=U(a),n=N(a),w=2.1,hh=L/2,P=(s,t)=>add(add(c,u,s),n,t); // 板尾圆头，板头尖
+    const d=`M${pt(P(-hh+w,-w))}L${pt(P(hh-5,-w))}Q${pt(P(hh-1,-w))} ${pt(P(hh,0))}Q${pt(P(hh-1,w))} ${pt(P(hh-5,w))}L${pt(P(-hh+w,w))}A${w} ${w} 0 0 1 ${pt(P(-hh+w,-w))}Z`;
+    return shp(`<path d="${d}"/>`,cls||'bd')+(nb?'':`<g class="ol">${cap(P(-2.4,0),P(2.4,0),2.6,2.6)}</g>`);}
+  const pair=(c,a,L,g,nb)=>{g=g||4.6;const n=N(a);return ski(add(c,n,-g),a,'',L,nb)+ski(add(c,n,g),a,'',L,nb)};
+  const wedge=(c,a,w,g)=>{const n=N(a);return ski(add(c,n,g),a-w)+ski(add(c,n,-g),a+w)};
+  const head=(p,a,cls)=>{const u=U(a),n=N(a),b=add(p,u,-4.2);return `<polyline class="${cls}" points="${pt(add(b,n,3.4))} ${pt(p)} ${pt(add(b,n,-3.4))}"/>`};
+  const trk=d=>`<path class="trk" d="${d}"/>`;
+  const line=(pts,cls)=>`<polyline class="${cls}" points="${pts.map(pt).join(' ')}"/>`;
+  const fall=()=>line([[10,20],[10,80]],'pp')+head([10,82],90,'pp')+lab(10,93,'下山','middle');
+  const lab=(x,y,t,an)=>`<text class="sl" x="${x}" y="${y}"${an?` text-anchor="${an}"`:''}>${t}</text>`;
+  const mark=p=>shp(dot(p,2.4),'mp');
+  const chest=(p,len)=>{const e=[p[0],p[1]+len];return line([p,e],'arw')+head(e,90,'arw')};
+  const wave=(f,a,b,n)=>{const P=[];for(let i=0;i<=n;i++)P.push(f(a+(b-a)*i/n));return P}; // 采样一条曲线
+  const dirAt=(f,s,e)=>{const p=f(s-e),q=f(s+e);return Math.atan2(q[1]-p[1],q[0]-p[0])/R};
+  const path=P=>'M'+P.map(pt).join('L');
+  const svg=(body,h)=>`<svg class="fig pz skf" viewBox="0 0 160 ${h||100}" role="img">${body}</svg>`;
+  const shoulders=(p)=>shp(cap([p[0]-9,p[1]],[p[0]+9,p[1]],3.6,3.6),'mp')+`<g class="ol">${dot(p,2.6)}</g>`;
+  const front=(q,ski1,ski2,c1,c2)=>shp(cap(ski1[0],ski1[1],2.8,2.8),c1||'bd')+shp(cap(ski2[0],ski2[1],2.8,2.8),c2||'bd')+frontPose(q,{p:[],s:[]});
+  const BOW={v:1,hd:[58,13],sh:[[46,24],[62,29]],hp:[[30,52],[40,54]],legs:[[[35,70],[44,86]],[[47,72],[58,87]]],arms:[[[38,33],[34,27]],[[68,41],[71,53]]]};
+  const bowFig=()=>line([[22,96],[84,96]],'pp')+front(BOW,[[37,94.5],[48,90]],[[54,95.5],[65,91]])+line([[51,88],[35,53],[54,26]],'band');
+  const S=(x0,A,y0,P)=>y=>[x0+A*Math.sin(Math.PI*(y-y0)/P),y]; // 连续转弯的 S 形轨迹
+  return {
+    '13':()=>svg(wedge([55,44],-90,15,7)+line([[80,44],[88,44]],'pp')+head([91,44],0,'pp')
+      +ski([108,44],-75)+ski([122,44],-75,'mp')+`<path class="arw" d="M117.1 25.6A19 19 0 0 1 126.9 25.6"/>`+head([126.9,25.6],15,'arw')
+      +lab(55,90,'八字','middle')+lab(115,90,'收平行','middle')),
+    '14':()=>svg(fall()+trk('M80 40L80 80')+head([80,82],90,'arw')+pair([80,30],0)+lab(88,62,'横着往下滑')),
+    '15':()=>svg(fall()+trk('M78 32L114 52L50 72L108 90')+head([108,90],17.2,'arw')+pair([78,22],0)+lab(118,55,'往前')+lab(44,75,'往后','end')),
+    '16':()=>{const a=25,u=U(a),n=N(a),c=[112,60],dn=add(c,n,4.6),up=add(add(c,n,-4.6),u,3),t1=add(dn,u,-15),t2=add(up,u,-15);
+      return svg(fall()+line([add(t1,u,-72),t1],'ln')+line([add(t2,u,-72),t2],'ln')+ski(dn,a)+ski(up,a)+lab(62,24,'两条干净的线'))},
+    '17':()=>svg(fall()+trk('M30 20C70 22 120 30 122 52C124 72 92 86 50 88')+head([50,88],177,'arw')
+      +wedge([100.3,31.8],21,15,6)+pair([102.5,76.8],154)+lab(124,24,'八字')+lab(122,88,'平行')),
+    '18':()=>{const seg=[[[34,20],[80,20],[118,34],[118,56]],[[118,56],[118,76],[96,86],[64,88]]];
+      const bz=(q,t)=>{const m=1-t;return[0,1].map(k=>m*m*m*q[0][k]+3*m*m*t*q[1][k]+3*m*t*t*q[2][k]+t*t*t*q[3][k])};
+      const f=s=>bz(seg[s<1?0:1],s<1?s:s-1);let st='';
+      for(let i=0;i<10;i++){const s=.1+i*.19,a=dirAt(f,s,.01),c=add(f(s),N(a),i%2?3.4:-3.4),u=U(a);st+=shp(cap(add(c,u,-5),add(c,u,5),3.2,3.2),'bd')}
+      return svg(fall()+`<path class="trk" style="opacity:.45" d="M34 20C80 20 118 34 118 56C118 76 96 86 64 88"/>`+st+head([64,88],176,'arw')+lab(124,46,'小碎步'))},
+    '19':()=>{const f=x=>[x,20+(x-26)*.42+6*Math.sin((x-26)/114*7*Math.PI)],P=wave(f,26,140,57);
+      return svg(fall()+trk(path(P))+head(P[P.length-1],dirAt(f,139.9,.1),'arw')+lab(100,26,'不过滚落线'))},
+    '20':()=>svg(fall()+trk('M56 10L56 46Q56 70 80 70L102 70')+pair([117,70],0)+chest([117,80],9)+lab(127,90,'胸口')),
+    '21':()=>svg(fall()+trk('M48 20C86 20 124 32 124 54C124 76 88 86 61 86')+pair([34,20],0)+pair([46,86],180)+mark([73.4,22.2])+lab(73.4,14,'换刃','middle')),
+    '22':()=>{const f=S(80,36,6,40),P=wave(f,6,78,48),a=dirAt(f,77.9,.1),e=f(78),c=add(e,U(a),15);
+      return svg(fall()+trk(path(P))+pair(c,a)+mark(f(6))+mark(f(46))+lab(90,56,'换刃'))},
+    '23':()=>svg(`<g transform="translate(30 0)">${bowFig()}</g>`+lab(50,56,'髋往里','end')+lab(101,20,'上身往外')),
+    '24':()=>{const f=S(80,44,12,44),P=wave(f,6,96,60);let o='';
+      [12,34,56,78].forEach(y=>{const p=f(y),a=dirAt(f,y,.1);o+=pair(p,a,24,4,1)+shoulders(p)+chest([p[0],p[1]+3],9)});
+      return svg(fall()+trk(path(P))+o+lab(96,90,'胸口一直朝山下'))},
+    '25':()=>{const c=[124,44];
+      return svg(`<g transform="translate(8 4) scale(.8)">${bowFig()}</g>`+line([[77,46],[87,46]],'pp')+line([[82,41],[82,51]],'pp')
+        +pair(c,20,28,4.6,1)+shoulders(c)+chest([124,47],12)+lab(48,94,'反弓','middle')+lab(124,94,'胸口朝山下','middle'))},
+    '26':()=>{const f=S(80,40,10,46),P=wave(f,4,96,60);
+      return svg(fall()+trk(path(P))+head(f(96),dirAt(f,95.9,.1),'arw')+`<circle class="rng" cx="80" cy="17" r="3.2"/><circle class="rng" cx="80" cy="63" r="3.2"/>`+lab(88,66,'点杖'))},
+    '27':()=>{const LIFT={v:1,hd:[52,13],sh:[[42,25],[58,28]],hp:[[36,52],[46,54]],legs:[[[32,66],[40,76]],[[52,72],[57,88]]],arms:[[[33,34],[28,42]],[[64,38],[68,48]]]};
+      const u=U(20),n=N(20),c=[118,58],ci=add(add(c,u,6),n,-4);
+      return svg(`<g transform="translate(6 4) scale(.8)">${line([[20,96],[84,96]],'pp')+front(LIFT,[[34,82],[46,78]],[[51,95.5],[63,91.5]],'bd','mp')}</g>`
+        +ski(c,20,'mp',34)+ski(ci,65,'',34)+lab(114,38,'抬起','end')+lab(44,95,'鹤弯','middle')+lab(122,95,'标枪弯','middle'))}
+  };
+})();
+const skiFig=(id,cls)=>SKF[id]?SKF[id]().replace('class="fig pz skf"',`class="fig pz skf ${cls||''}"`):'';
+
 
 /* ---------- 双板滑雪练习（第 26 版）：教学视频目录第 13–27 项，写法和力量动作一样 ---------- */
 const SKI_LV=["中级 · 所有雪道", "高级", "大神级"],SKI_EX=[{"id": "13", "lv": 0, "t": "31:45", "name": "静态8字收平行练习", "tip": "先放平，再转腿收回", "cues": ["平地站好，摆一个小八字：板头靠近，板尾分开", "重心压到一只板上，另一只板放平", "转动大腿，把放平的板收回来，和承重的板平行", "换另一边，左右轮流做"], "feel": "板在脚底下轻松转过来，上身一直朝前不动。", "bad": ["板立着刃转，卡住转不动 → 先放平再转", "扭上身带板 → 只转腿，上身朝前", "收板时重心跟过去 → 重心留在承重的板上"]}, {"id": "14", "lv": 0, "t": "35:12", "name": "横滑降", "tip": "放膝盖就滑，推膝盖就停", "cues": ["双板横在坡上，和下山方向垂直，用山上的刃卡住停稳", "膝盖和脚踝一起往山下放，板变平，人横着往下滑", "膝盖往山上推，重新立刃，停住", "滑一段、停一下，反复练"], "feel": "速度完全由膝盖控制，想滑就滑，想停就停。", "bad": ["身体往山上靠，板从脚下滑走 → 上身稍微朝山下，重心偏山下脚", "板头先往下掉 → 重心往后收一点", "板尾先往下掉 → 重心往前移一点"]}, {"id": "15", "lv": 0, "t": "37:00", "name": "横滑降落叶飘", "tip": "压前脚掌往前飘，压脚跟往后飘", "cues": ["先做横滑降", "压前脚掌，板头先往下，人斜着往前下方滑", "压脚跟，板尾先往下，人斜着往后下方滑", "前后交替，像落叶左右飘"], "feel": "只靠脚底前后压力换方向，板一直横着。", "bad": ["弯腰或往下坐来换方向 → 上身不动，只换脚底压力", "板转过了下山方向 → 动作小一点，一直用同一侧的刃"]}, {"id": "16", "lv": 0, "t": "38:21", "name": "斜滑降", "tip": "雪上只留两条干净的线", "cues": ["双板平行，斜着横穿雪道", "两板都立在山上一侧的刃上", "山上那只板和山上的髋、肩稍微在前", "重心多放在山下板上，两个方向都练"], "feel": "板稳稳切着雪走，不往下侧滑。", "bad": ["留下一片擦痕，板往下滑 → 膝盖往山上靠，多立一点刃", "身体往山上倒 → 上身往山下侧稍微倾"]}, {"id": "17", "lv": 0, "t": "41:54", "name": "犁式八字入弯平行出弯", "tip": "过了滚落线再收内侧板", "cues": ["斜滑降中，把山上那只板的板尾推开成八字", "重心移到这只板（外侧板）上，板头转向山下", "过了滚落线，把内侧板放平收回来，两板平行", "平行滑完这个弯，接斜滑降"], "feel": "下半个弯两板平行一起走，外侧板一直踩得很实。", "bad": ["一直八字不收 → 过了滚落线就收内侧板", "收板时重心跑到内侧板 → 重心留在外侧板", "收得太早站不稳 → 先晚一点收，熟了再提前"]}, {"id": "18", "lv": 0, "t": "43:09", "name": "一千只脚", "tip": "步子小、频率快", "cues": ["缓坡上开始转弯", "把内侧板抬起一点，板头朝转弯方向迈一小步", "外侧板跟上，再迈、再跟", "一个弯里走很多步，用脚把弯「走」出来"], "feel": "每一步都能单脚站稳，左右换重心很快。", "bad": ["步子太大站不稳 → 迈小步", "往后坐 → 重心放在脚掌中间，上身朝前下方", "上身跟着乱晃 → 上身安静，只动脚"]}, {"id": "19", "lv": 0, "t": "44:16", "name": "海浪弯", "q": "不确定视频里指哪个练习，这里按花环弯写", "tip": "放刃往下飘，立刃转回来", "cues": ["斜滑降开始", "放刃，让板头往山下飘一小段", "立刃，把板转回山上方向", "再放、再立，一路下来像一串波浪，两个方向都练"], "feel": "板在放刃和立刃之间来回切换，始终不过滚落线。", "bad": ["转过了滚落线 → 往下飘一点就转回来", "放刃时身体往山上倒 → 上身稍微朝山下"]}, {"id": "20", "lv": 0, "t": "46:20", "name": "J弯（平行刹车，冰球刹）", "tip": "只转腿，不转上身", "cues": ["J 弯：斜滑降或缓坡直滑降中，两板平行一起往山上转，转到停住", "冰球刹：直滑降中先稍微站高，让板变轻", "两腿一起把板快速横过来，同时压低", "逐渐立刃刹住，上身始终朝山下"], "feel": "板在身体下面横过来，上身稳稳朝山下，停得干脆。", "bad": ["上身跟着板一起转 → 胸口朝山下，只转腿", "一下立刃太猛，往山下扑 → 立刃一点点加", "往山上倒，板滑出去 → 重心留在山下板上"]}, {"id": "21", "lv": 0, "t": "49:17", "name": "C弯（平行换刃）", "tip": "两板一起换刃", "cues": ["斜滑降开始", "两个膝盖一起从山上刃放平，再一起倒向新弯内侧", "板头转向山下，过滚落线", "转到另一个方向的斜滑降停下，左右都练"], "feel": "两只板同时换刃，整个弯没有出现八字。", "bad": ["先迈一只脚，出八字 → 两个膝盖同时倒", "换刃时往后坐，板头飘 → 身体往下山方向送一点"]}, {"id": "22", "lv": 0, "t": "53:09", "name": "双压弯，流畅平行换刃", "q": "不确定「双压」具体指什么，这里按连续平行弯写", "tip": "把 C 弯连起来，中间不停", "cues": ["放刃，两板同时换刃", "压住新的外侧板，内侧板也贴着雪", "弯尾收住，紧接着下一个弯", "节奏均匀，用身体起伏带节奏"], "feel": "一个弯接一个弯，换刃顺，中间没有停顿。", "bad": ["弯和弯之间停下来走斜滑降 → 弯尾一收就换刃", "两板硬并拢 → 保持和髋同宽"]}, {"id": "23", "lv": 1, "t": "55:13", "name": "反弓", "tip": "髋往弯里，上身往弯外", "cues": ["转弯时膝盖和髋往弯内侧倒，立刃", "上身往弯外侧倾，肩膀大致和雪面平行", "外侧手低，内侧手高", "练法：转弯时用外侧手去碰外侧膝盖"], "feel": "从侧面看身体像一张反过来的弓，外侧板压得住。", "bad": ["整个人往弯里倒，板尾甩出去 → 弯的是髋，上身往外", "内侧肩掉下去 → 内侧手抬高、往前"]}, {"id": "24", "lv": 1, "t": "58:15", "name": "上下身旋转方向分离", "tip": "胸口一直朝山下", "cues": ["腿和板跟着弯转", "胸口和肩膀一直朝山下", "练法：双手把雪杖横端在胸前，让它始终正对山下", "也可以盯住山下一个固定点滑"], "feel": "弯的后半段，上身相对板子拧向山下。", "bad": ["上身跟着板一起转 → 只让腿转", "扭腰硬拧 → 转动来自大腿在髋关节里转"]}, {"id": "25", "lv": 1, "t": "59:46", "name": "完整上下身分离（反弓+旋转）", "tip": "髋往里，胸朝下", "cues": ["弯的中后段，髋往弯内（反弓）", "同时胸口朝山下（旋转分离）", "外侧肩低一点、略靠后，内侧手和肩在前", "先缓坡中弯，熟了再陡坡短弯"], "feel": "外侧髋像被拧着压在外侧板上，板咬雪很稳。", "bad": ["只做了其中一个 → 反弓和朝山下同时做", "大弯也拧得很多 → 弯越小分离越多，大弯少一些"]}, {"id": "26", "lv": 1, "t": "1:01:15", "name": "点杖", "tip": "动手腕，点完手回前方", "cues": ["弯快结束时，山下那只手往前下方伸", "手腕一甩，杖尖点在靴子和板头之间、稍靠山下", "点下去的同时换刃，进入下一个弯", "点完手马上回到身体前方"], "feel": "点杖像打拍子，点一下换一次刃。", "bad": ["抡整条胳膊 → 只动手腕", "点完手留在身后，上身被带转 → 手马上回前方", "用杖撑地 → 只是轻点，给节奏"]}, {"id": "27", "lv": 2, "t": "1:06:33", "name": "两脚力量分配，完全山下脚承重（鹤弯，标枪弯）", "q": "不确定鹤弯在视频里的具体做法", "tip": "外侧一只脚滑完整个弯", "cues": ["鹤弯：转弯时把内侧板整只抬离雪面，只用外侧脚滑完这个弯", "换弯时放下这只、抬起另一只", "标枪弯：抬起内侧板，板头朝弯外，斜架在外侧板上方交叉", "只靠外侧板滑完这个弯，先在缓坡慢速做"], "feel": "全部重量都在外侧板上，单脚也站得稳。", "bad": ["抬脚时身体往弯里倒 → 上身往弯外，髋朝山下", "内侧板一抬就失去平衡 → 先在缓坡慢速，弯做大一点"]}];
@@ -750,11 +820,11 @@ function vSki(){
   if(ui.k0&&ui.k0!=='ski')ui.skiBack=ui.k0==='prefs'?'prefs':'home';   // 从哪里进来就回到哪里
   const back=ui.skiBack||'home';
   return `<div class="top"><a href="#${back}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${back==='prefs'?'设置':'主页'}</a><span></span></div><div class="head"><h1>双板滑雪练习</h1></div>
-  ${SKI_LV.map((lv,i)=>`<h3>${h(lv)}</h3><div class="grid">${SKI_EX.filter(d=>d.lv===i).map(d=>`<button class="tile" data-act="open-ski" data-id="${d.id}"><span class="skino">${d.id}</span><b>${h(d.name)}</b><span class="mute small">视频 ${h(d.t)}</span></button>`).join('')}</div>`).join('')}`;
+  ${SKI_LV.map((lv,i)=>`<h3>${h(lv)}</h3><div class="grid">${SKI_EX.filter(d=>d.lv===i).map(d=>`<button class="tile" data-act="open-ski" data-id="${d.id}">${skiFig(d.id)}<span class="no">${d.id}</span><b>${h(d.name)}</b><span class="mute small">视频 ${h(d.t)}</span></button>`).join('')}</div>`).join('')}`;
 }
 function shSki(s){
   const d=SKI_EX.find(x=>x.id===s.id);if(!d)return shHead('练习不存在');
-  return shHead(h(d.name))+`<div class="body"><p class="mute small" style="text-align:center">视频 ${h(d.t)}${d.q?' · '+h(d.q):''}</p>
+  return shHead(h(d.name))+`<div class="body">${skiFig(d.id,'figbig')}<p class="mute small" style="text-align:center">视频 ${h(d.t)}${d.q?' · '+h(d.q):''}</p>
     ${teach(d)}</div>
     <footer><button class="btn go" data-act="close">知道了</button></footer>`;
 }

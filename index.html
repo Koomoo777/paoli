@@ -617,6 +617,9 @@ const SEED_TPL=[{id:'run-strength',name:'跑步力量',items:[['wallsit',5],['ca
 /* 双板滑雪项目：写法和力量动作一样；不做组间休息倒计时，也不同步到 Strava */
 const SKI_EX=[{"id": "ski-stance", "name": "基础站姿", "type": "reps", "unit": "趟", "target": 2, "tip": "小腿压住鞋舌，重心在脚掌中间", "cues": ["原地站好，脚踝、膝盖、髋一起微微弯曲，小腿轻轻压住鞋舌", "重心落在整个脚掌中间，脚跟和脚掌都有感觉", "双手放在身体前方，略比肩宽，眼睛能看到自己的手", "在缓坡上直滑降，保持这个姿势滑到底"], "feel": "小腿前侧一直贴着鞋舌，滑起来大腿不酸。", "bad": ["往后坐，大腿发酸 → 脚踝往前弯，小腿压鞋舌", "弯腰撅屁股 → 髋往前送，站在脚的正上方", "手垂在身后 → 手放到身体前面"], "sk": "stance"}, {"id": "ski-static", "name": "原地八字收平行", "type": "reps", "unit": "次/侧", "target": 10, "tip": "先放平，再转腿收回", "cues": ["平地站好，摆一个小八字：板头靠近，板尾分开", "重心压到一只板上，另一只板放平", "转动大腿，把放平的板收回来，和承重的板平行", "换另一边，左右轮流做"], "feel": "板在脚底下轻松转过来，上身一直朝前不动。", "bad": ["板立着刃转，卡住转不动 → 先放平再转", "扭上身带板 → 只转腿，上身朝前", "收板时重心跟过去 → 重心留在承重的板上"], "sk": "static"}, {"id": "ski-sideslip", "name": "横滑降", "type": "reps", "unit": "趟", "target": 2, "tip": "放脚踝膝盖就滑，推回去就停", "cues": ["双板横在坡上，和下山方向垂直，用山上的刃卡住停稳", "脚踝和膝盖一起往山下放，板变平，人横着往下滑", "脚踝和膝盖往山上推，重新立刃，停住", "滑一段、停一下，反复练"], "feel": "速度完全由脚踝和膝盖控制，想滑就滑，想停就停。", "bad": ["身体往山上靠，板从脚下滑走 → 上身稍微朝山下，重心偏山下脚", "板头先往下掉 → 重心往后收一点", "板尾先往下掉 → 重心往前移一点"], "sk": "sideslip"}, {"id": "ski-leaf", "name": "落叶飘", "type": "reps", "unit": "趟", "target": 2, "tip": "压前脚掌往前飘，压脚跟往后飘", "cues": ["先做横滑降", "压前脚掌，板头先往下，人斜着往前下方滑", "压脚跟，板尾先往下，人斜着往后下方滑", "前后交替，像落叶左右飘"], "feel": "只靠脚底前后压力换方向，板一直横着。", "bad": ["弯腰或往下坐来换方向 → 上身不动，只换脚底压力", "板转过了下山方向 → 动作小一点，一直用同一侧的刃"], "sk": "leaf"}, {"id": "ski-traverse", "name": "斜滑降", "type": "reps", "unit": "趟", "target": 2, "tip": "雪上只留两条干净的线", "cues": ["双板平行，斜着横穿雪道", "两板都立在山上一侧的刃上", "山上那只板和山上的髋、肩稍微在前", "重心多放在山下板上，两个方向都练"], "feel": "板稳稳切着雪走，不往下侧滑。", "bad": ["留下一片擦痕，板往下滑 → 脚踝和膝盖往山上靠，多立一点刃", "身体往山上倒 → 上身往山下侧稍微倾"], "sk": "traverse"}, {"id": "ski-wedge", "name": "犁式平行转弯", "type": "reps", "unit": "趟", "target": 2, "tip": "两腿一起转出小八字，过了滚落线就收平行", "cues": ["斜滑降中，身体稍微起身", "两条腿一起把板头往山下转，自然形成一个小八字", "重心压在外侧板上，板头转向山下", "过了滚落线，把内侧板放平收回来，平行滑完这个弯"], "feel": "下半个弯两板平行一起走，外侧板一直踩得很实。", "bad": ["只把一只板往外蹬出去 → 两条腿一起转", "一直八字不收 → 过了滚落线就收内侧板", "收板时重心跑到内侧板 → 重心留在外侧板"], "sk": "wedge"}, {"id": "ski-steps", "name": "千步练习", "type": "reps", "unit": "趟", "target": 2, "tip": "步子小、频率快", "cues": ["缓坡上开始转弯", "把内侧板抬起一点，板头朝转弯方向迈一小步", "外侧板跟上，再迈、再跟", "一个弯里走很多步，用脚把弯「走」出来"], "feel": "每一步都能单脚站稳，左右换重心很快。", "bad": ["步子太大站不稳 → 迈小步", "往后坐 → 重心放在脚掌中间，上身朝前下方", "上身跟着乱晃 → 上身安静，只动脚"], "sk": "steps"}, {"id": "ski-garland", "name": "花环弯", "type": "reps", "unit": "趟", "target": 2, "tip": "放刃往下飘，立刃转回来", "cues": ["斜滑降开始", "放刃，让板头往山下飘一小段", "立刃，把板转回山上方向", "再放、再立，一路下来像一串花环，两个方向都练"], "feel": "板在放刃和立刃之间来回切换，始终不过滚落线。", "bad": ["转过了滚落线 → 往下飘一点就转回来", "放刃时身体往山上倒 → 上身稍微朝山下"], "sk": "garland"}, {"id": "ski-j", "name": "J 弯", "type": "reps", "unit": "次/侧", "target": 4, "tip": "两板一起往山上转，转到停", "cues": ["斜滑降或缓坡直滑降开始", "两板平行，一起往山上方向转", "边转边一点点加立刃", "一直转到板横过来、停住"], "feel": "不用八字也能停下来，停得很稳。", "bad": ["转的时候出八字 → 两板一起转", "上身跟着往山上转 → 胸口朝山下", "一下立刃太猛 → 立刃一点点加"], "sk": "j"}, {"id": "ski-hockey", "name": "冰球刹", "type": "reps", "unit": "次/侧", "target": 4, "tip": "只转腿，不转上身", "cues": ["缓坡直滑降，先稍微站高，让板变轻", "两腿一起把板快速横过来，同时压低", "逐渐立刃刹住，上身始终朝山下", "两边都练，先慢速，熟了再加速度"], "feel": "板在身体下面横过来，上身稳稳朝山下，停得干脆。", "bad": ["上身跟着板一起转 → 胸口朝山下，只转腿", "一下立刃太猛，往山下扑 → 立刃一点点加", "往山上倒，板滑出去 → 重心留在山下板上"], "sk": "hockey"}, {"id": "ski-pivot", "name": "旋转侧滑", "type": "reps", "unit": "趟", "target": 2, "tip": "板在脚下转，上身一直朝山下", "cues": ["想象一条一米宽的窄通道，横着站在通道顶端", "放平雪板往下滑，同时转动双腿，让板从朝一边转到朝另一边", "上身一直朝山下，只有腿和板在转", "一路连续转下去，始终不出通道"], "feel": "腿在转，上身像被固定住，板平平地贴着雪转。", "bad": ["转的时候板立刃卡住，滑出通道 → 转之前先把板放平", "上身跟着转 → 双手端在胸前，对准山下", "转一下停一下 → 连续转，节奏均匀"], "sk": "pivot"}, {"id": "ski-c", "name": "C 弯", "type": "reps", "unit": "次/侧", "target": 4, "tip": "脚踝先倒，两板一起换刃", "cues": ["斜滑降开始", "两个脚踝先往新弯内侧倒，膝盖跟着，两板一起换刃", "板头转向山下，过滚落线", "转到另一个方向的斜滑降停下，左右都练"], "feel": "两只板同时换刃，整个弯没有出现八字。", "bad": ["先迈一只脚，出八字 → 两个脚踝同时倒", "只用膝盖压 → 脚踝先动，膝盖跟着", "换刃时往后坐，板头飘 → 身体往下山方向送一点"], "sk": "c"}, {"id": "ski-linked", "name": "连续平行转弯", "type": "reps", "unit": "趟", "target": 2, "tip": "一个弯接一个弯，中间不停", "cues": ["放刃，两板同时换刃", "压住新的外侧板，内侧板也贴着雪", "弯尾收住，紧接着下一个弯", "每个弯大小一样，用身体起伏带节奏"], "feel": "一个弯接一个弯，换刃顺，中间没有停顿。", "bad": ["弯和弯之间停下来走斜滑降 → 弯尾一收就换刃", "两板硬并拢 → 保持和髋同宽", "弯一个大一个小 → 看着前方，节奏一致"], "sk": "linked"}, {"id": "ski-angulation", "name": "反弓", "type": "reps", "unit": "趟", "target": 2, "tip": "脚踝和髋往弯里，上身往弯外", "cues": ["转弯时脚踝和髋往弯内侧倒，膝盖跟着走，立刃", "上身往弯外侧倾，肩膀大致和雪面平行", "外侧手低，内侧手高、往前", "练法：转弯时用外侧手去碰外侧膝盖"], "feel": "从侧面看身体像一张反过来的弓，外侧板压得住。", "bad": ["整个人往弯里倒，板尾甩出去 → 弯的是髋，上身往外", "只把膝盖往里扣 → 脚踝和髋一起动，膝盖跟着", "内侧肩掉下去 → 内侧手抬高、往前"], "sk": "angulation"}, {"id": "ski-counter", "name": "上下身分离", "type": "reps", "unit": "趟", "target": 2, "tip": "短弯胸口朝山下，弯越大越顺着板走", "cues": ["腿和板跟着弯转", "短弯时胸口和肩膀一直朝山下", "练法：双手把雪杖横端在胸前，让它始终正对山下", "弯变大时，上身慢慢跟着板转一些"], "feel": "短弯的后半段，上身相对板子拧向山下。", "bad": ["上身跟着板一起转 → 只让腿转", "大弯也拧到底 → 弯越大，上身越顺着板", "扭腰硬拧 → 转动来自大腿在髋关节里转"], "sk": "counter"}, {"id": "ski-sep", "name": "反弓加上下身分离", "type": "reps", "unit": "趟", "target": 2, "tip": "髋往里，胸朝下，弯越小越明显", "cues": ["弯的中后段，脚踝和髋往弯内（反弓）", "同时胸口朝山下（上下身分离）", "外侧肩低一点、略靠后，内侧手和肩在前", "先在缓坡做中弯，熟了再到陡一点的坡做短弯"], "feel": "外侧髋像被拧着压在外侧板上，板咬雪很稳。", "bad": ["只做了其中一个 → 反弓和朝山下同时做", "大弯也拧得很多 → 弯越小分离越多，大弯少一些"], "sk": "sep"}, {"id": "ski-pole", "name": "点杖", "type": "reps", "unit": "趟", "target": 2, "tip": "动手腕，点完手回到前方", "cues": ["弯快结束时，山下那只手往前下方伸", "手腕一甩，杖尖点在靴子和板头之间、稍靠山下", "点下去的同时换刃，进入下一个弯", "点完手马上回到身体前方"], "feel": "点杖像打拍子，点一下换一次刃。", "bad": ["抡整条胳膊 → 只动手腕", "点完手留在身后，上身被带转 → 手马上回前方", "用杖撑地 → 只是轻点，给节奏"], "sk": "pole"}, {"id": "ski-oneski", "name": "单脚转弯", "type": "reps", "unit": "趟", "target": 2, "tip": "外侧一只脚滑完整个弯", "cues": ["缓坡上开始转弯", "把内侧板整只抬离雪面，只用外侧板滑完这个弯", "换弯时放下这只、抬起另一只", "先做大弯，稳了再缩小"], "feel": "全部重量都在外侧板上，单脚也站得稳。", "bad": ["抬脚时身体往弯里倒 → 上身往弯外", "内侧板一抬就失去平衡 → 慢一点，弯做大一点"], "sk": "oneski"}, {"id": "ski-javelin", "name": "标枪弯", "type": "reps", "unit": "趟", "target": 2, "tip": "内侧板抬起来，斜架在外侧板上方", "cues": ["缓坡上开始转弯", "抬起内侧板，板头朝弯外，斜架在外侧板上方交叉，像一支标枪", "只靠外侧板滑完这个弯，髋和胸口朝山下", "换弯时放下，再抬另一只"], "feel": "外侧板稳稳承重，髋自然被带成朝山下。", "bad": ["内侧板碰到雪 → 抬高一点，全程悬空", "身体往弯里倒 → 上身往弯外"], "sk": "javelin"}];
 SEED_EX.push(...SKI_EX);SEED_TPL.push({id:'ski',name:'双板滑雪',nost:1,nrest:1,items:SKI_EX.map(e=>({exId:e.id,sets:1}))});
+/* 跑步的力量训练随心版：动作和跑步力量一样，想起来做几个就行；不倒计时休息、不传 Strava、不显示训练时长 */
+SEED_TPL.push({id:'run-free',name:'跑步的力量训练随心版',nost:1,nrest:1,ntime:1,items:SEED_TPL[0].items.map(i=>({...i}))});
+const noTime=x=>!!(x&&(S.templates.find(t=>t.id===x.tplId)||{}).ntime); // 这次训练属于不显示时长的项目
 function seed(){return{v:5,cur:0,exercises:JSON.parse(JSON.stringify(SEED_EX)),templates:JSON.parse(JSON.stringify(SEED_TPL)),sessions:[],active:null,
   settings:{rest:30,strava:{clientId:'296998',clientSecret:'',mode:'merge',tok:null,athlete:''}}}}
 let S=load();if(!S.settings.strava.clientId)S.settings.strava.clientId='296998';
@@ -785,7 +788,7 @@ function stPill(s){const k=(s.strava||{}).state;return k==='merged'?'<span class
 function vMe(){
   const w=weekInfo();
   const list=S.sessions.length?`<section class="card" style="gap:0;padding-top:2px;padding-bottom:2px">${S.sessions.map(s=>{const d=new Date(s.start);
-    return `<button class="hrow" data-act="open-session" data-id="${s.id}"><span class="date">${d.getMonth()+1}/${d.getDate()}</span><span class="grow"><b>${h(s.name)}</b><br><span class="mute small">${dur((s.end-s.start)/1000)} · ${s.items.reduce((a,i)=>a+i.sets.filter(x=>x.done).length,0)} 组</span></span>${stPill(s)}</button>`}).join('')}</section>`
+    return `<button class="hrow" data-act="open-session" data-id="${s.id}"><span class="date">${d.getMonth()+1}/${d.getDate()}</span><span class="grow"><b>${h(s.name)}</b><br><span class="mute small">${noTime(s)?'':dur((s.end-s.start)/1000)+' · '}${s.items.reduce((a,i)=>a+i.sets.filter(x=>x.done).length,0)} 组</span></span>${stPill(s)}</button>`}).join('')}</section>`
     :'<section class="card"><p class="mute">还没有记录。完成第一次训练后会出现在这里。</p></section>';
   return `<div class="top"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>主页</a><a href="#prefs" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.8"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="9.3" stroke-width="2.6" stroke-dasharray="2.9 4.4" stroke-linecap="butt"/></svg></a></div>
   <h1>${WHO}</h1>
@@ -822,7 +825,7 @@ function vSettings(){
   </section>`:''}
   ${ok&&c.noRead?`<p class="note">需要重新授权一次，App 才能找到 Apple 健康导入的记录。<a href="${h(authUrl())}">现在重新授权</a></p>`:''}
   <p class="foot">训练结束后，先等 Apple Watch 的这次训练从 Apple 健康导入 Strava，再把动作和每组的数值写进那一条；3 小时内没等到，就自己新建一条。之前 App 单独建的会并进 Apple 那条。</p>
-  <p class="foot">训练记录只保存在这台手机上。版本 29</p>`;
+  <p class="foot">训练记录只保存在这台手机上。版本 30</p>`;
 }
 
 /* ---------- 弹层 ---------- */
@@ -879,14 +882,14 @@ function shSession(s){
   const rows=x.items.map(it=>{const dn=it.sets.filter(y=>y.done);return dn.length?`<div class="erow rec"><span class="grow">${h(it.name)}</span><span class="vals"><span class="num">${dn.map(y=>h(y.val)+(y.w?'×'+h(y.w)+'kg':'')).join(' · ')}</span> <small>${h(it.unit)}</small></span></div>`:''}).join('');
   return shHead(h(x.name))+`<div class="body">
     <p class="mute small">${d.toLocaleString('zh-CN',{month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})}</p>
-    <div class="stats"><div><b>${Math.max(1,Math.round((x.end-x.start)/6e4))}</b><span class="mute small">分钟</span></div><div><b>${sets}</b><span class="mute small">完成组数</span></div><div><b>${x.items.filter(i=>i.sets.some(y=>y.done)).length}</b><span class="mute small">动作</span></div></div>
+    <div class="stats">${noTime(x)?'':`<div><b>${Math.max(1,Math.round((x.end-x.start)/6e4))}</b><span class="mute small">分钟</span></div>`}<div><b>${sets}</b><span class="mute small">完成组数</span></div><div><b>${x.items.filter(i=>i.sets.some(y=>y.done)).length}</b><span class="mute small">动作</span></div></div>
     ${rows?`<div>${rows}</div>`:'<p class="mute">没有完成的组。</p>'}
-    <div class="row">${stPill(x)}<span class="mute small grow">${h(st.msg||(conn?'':'连接 Strava 后会自动上传'))}</span></div>
+    ${noTime(x)?'':`<div class="row">${stPill(x)}<span class="mute small grow">${h(st.msg||(conn?'':'连接 Strava 后会自动上传'))}</span></div>`}
     ${st.state==='wait'?'<p class="mute small">在等 Apple Watch 的这次训练导入 Strava，找到后把动作和组数写进那一条。3 小时内没等到，就自己新建一条。</p>':''}
     ${(st.state==='done'||st.state==='merged')&&st.id?`<a class="btn" href="https://www.strava.com/activities/${st.id}">在 Strava 查看</a>`:''}
     ${st.dup?`<p class="mute small">之前 App 新建的那条已改名为“重复记录，可删除”并从动态里隐藏。Strava 不允许别的 App 删除活动，需要你自己删掉。</p><a class="btn ghost" href="https://www.strava.com/activities/${st.dup}">去删除重复的那条</a>`:''}
     ${conn&&st.state==='wait'?`<button class="btn" data-act="s-sync" data-id="${x.id}">不等了，直接新建</button>`:''}
-    ${conn&&!/done|merged|wait|busy/.test(st.state||'')?`<div class="row"><button class="btn grow" data-act="s-sync" data-id="${x.id}">重新同步</button></div>`:''}
+    ${conn&&!noTime(x)&&!/done|merged|wait|busy/.test(st.state||'')?`<div class="row"><button class="btn grow" data-act="s-sync" data-id="${x.id}">重新同步</button></div>`:''}
     <button class="btn ghost" data-act="s-del" data-id="${x.id}" data-confirm="删除这条记录？|删除记录">删除记录</button></div>
     <footer><button class="btn go" data-act="close">完成</button></footer>`;
 }
@@ -903,7 +906,7 @@ function advance(){ // 当前动作做完后跳到下一个还没做完的动作
 }
 function renderRest(el,a){ // 做完一组后的整屏休息：大倒计时，下面是刚才那个动作的感觉和易错点，不加标题
   const C=2*Math.PI*112,from=a.items[T.from]||curItem(),e=exById(from.exId)||{};
-  el.innerHTML=`<div class="wk"><header class="bar"><span class="clock num" id="clock">00:00</span><div class="pager"><span>休息</span></div>
+  el.innerHTML=`<div class="wk"><header class="bar">${noTime(a)?'<span class="clock"></span>':'<span class="clock num" id="clock">00:00</span>'}<div class="pager"><span>休息</span></div>
     <div class="r"><button data-act="w-pause" data-hold="w-askdrop" aria-label="${a.pAt?'继续训练':'暂停，长按可放弃训练'}">${a.pAt?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg>`}</button><button data-act="w-finish" data-confirm="结束这次训练？|结束训练">结束</button></div></header>
   <div class="list">
     <div class="restbox"><svg viewBox="0 0 260 260" aria-hidden="true"><circle class="trk" cx="130" cy="130" r="112"/><circle class="arc" id="rarc" cx="130" cy="130" r="112" transform="rotate(-90 130 130)" stroke-dasharray="${C} ${C}"/></svg>
@@ -915,7 +918,7 @@ function renderRest(el,a){ // 做完一组后的整屏休息：大倒计时，�
 }
 function renderHold(el,a){ // 计时动作的整屏计时：先 5 秒准备，再正计时；下面是怎么做和一句话
   const it=a.items[T.i],e=exById(it.exId)||{},C=2*Math.PI*112,prep=(a.pAt||Date.now())<T.start;
-  el.innerHTML=`<div class="wk"><header class="bar"><span class="clock num" id="clock">00:00</span><div class="pager"><span>${h(it.name)}</span></div>
+  el.innerHTML=`<div class="wk"><header class="bar">${noTime(a)?'<span class="clock"></span>':'<span class="clock num" id="clock">00:00</span>'}<div class="pager"><span>${h(it.name)}</span></div>
     <div class="r"><button data-act="w-pause" data-hold="w-askdrop" aria-label="${a.pAt?'继续训练':'暂停，长按可放弃训练'}">${a.pAt?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg>`}</button><button data-act="w-finish" data-confirm="结束这次训练？|结束训练">结束</button></div></header>
   <div class="list">
     <div class="restbox${prep?' prep':''}"><svg viewBox="0 0 260 260" aria-hidden="true"><circle class="trk" cx="130" cy="130" r="112"/><circle class="arc" id="rarc" cx="130" cy="130" r="112" transform="rotate(-90 130 130)" stroke-dasharray="0 ${C}"/></svg>
@@ -956,7 +959,7 @@ function drawWk(){
   const vj=ed!=null?ed:j;
   const kg=it.weighted&&vj>=0?`<label class="kg" for="w-${i}-${vj}">负重<input id="w-${i}-${vj}" type="number" inputmode="decimal" data-f="setw" data-i="${i}" data-j="${vj}" value="${h(it.sets[vj].w||'')}">kg</label>`:'';
   const chips=it.sets.map((x,k)=>{const l=it.last&&it.last[k]!=null?it.last[k]:null;return `<button class="chip${x.done?' on':''}${k===vj?' cur':''}" data-act="ed" data-j="${k}" ${x.done||k===j?'':'disabled'} aria-label="第 ${k+1} 组${x.done?'，已完成 '+x.val+'，点按修改':''}${l!=null?'，上次 '+l:''}"><b>${x.done?h(x.val):k+1}</b>${l!=null?`<small>上次 ${h(l)}</small>`:''}</button>`}).join('');
-  el.innerHTML=`<div class="wk"><header class="bar"><span class="clock num" id="clock">00:00</span>
+  el.innerHTML=`<div class="wk"><header class="bar">${noTime(a)?'<span class="clock"></span>':'<span class="clock num" id="clock">00:00</span>'}
     <div class="pager"><button data-act="w-go" data-d="-1" ${i?'':'disabled'} aria-label="上一个动作"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>${i+1} / ${n}</span><button data-act="w-go" data-d="1" ${i<n-1?'':'disabled'} aria-label="下一个动作"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="r"><button data-act="w-pause" data-hold="w-askdrop" aria-label="${a.pAt?'继续训练':'暂停，长按可放弃训练'}">${a.pAt?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="2.8"/></svg>`}</button><button data-act="w-finish" data-confirm="结束这次训练？|结束训练">结束</button></div></header>
   <div class="prog"><i style="width:${tot?dn/tot*100:0}%"></i></div>
@@ -1029,7 +1032,7 @@ function finishWorkout(){
   const a=S.active;if(!a)return;
   if(!a.items.some(it=>it.sets.some(x=>x.done))){S.active=null;T=null;ui.wk=false;ui.sheet=null;save();try{wake&&wake.release()}catch(e){}return render()} // 没有完成任何一组，不留记录
   a.items.forEach(it=>{delete it.last});
-  const s={id:a.id,name:a.name,start:a.start,end:a.start+Math.round(elapsed(a)*1000),items:a.items,strava:{state:'none'}};
+  const s={id:a.id,tplId:a.tplId,name:a.name,start:a.start,end:a.start+Math.round(elapsed(a)*1000),items:a.items,strava:{state:'none'}};
   S.sessions.unshift(s);S.active=null;T=null;ui.wk=false;save();
   try{wake&&wake.release()}catch(e){}
   ui.sheet={t:'session',id:s.id};if(route()!=='home'){ui.keep=true;location.hash='home'}render();
@@ -1264,6 +1267,10 @@ if((S.v||1)<7){ // 第 7 版：双板滑雪项目（19 个练习），放在已�
   const t=S.templates.find(x=>x.id==='ski'),nt=JSON.parse(JSON.stringify(SEED_TPL.find(x=>x.id==='ski')));
   if(t)Object.assign(t,{items:nt.items,nost:1,nrest:1});else S.templates.push(nt);
   S.v=7;save();
+}
+if((S.v||1)<8){ // 第 8 版：加上“跑步的力量训练随心版”，放在已有项目后面
+  if(!S.templates.some(x=>x.id==='run-free'))S.templates.push(JSON.parse(JSON.stringify(SEED_TPL.find(x=>x.id==='run-free'))));
+  S.v=8;save();
 }
 if(S.active){ui.wk=true;keepAwake()} // 训练没结束就一直停在训练里
 render();
